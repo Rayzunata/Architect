@@ -1,0 +1,88 @@
+@startuml
+' UML class model derived from regionConstruct.svg
+skinparam classAttributeIconSize 0
+hide methods
+
+class Region {
+  - mods : Collection<Mod>
+  - settlements : Collection<Settlement>
+  - locations : Collection<Location>
+}
+
+class Mod {
+  - name : String
+  - type : ModType
+}
+
+enum ModType {
+  WARM
+  COLD
+  BURNING
+  FREEZING
+}
+
+class Settlement {
+  - name : String
+  - npcs : Collection<NPC>
+  - districts : Collection<District>
+  - buildings : Collection<Building>
+}
+
+class NPC {
+  - name : String
+  - role : String
+}
+
+class District {
+  - name : String
+}
+
+class Building {
+  - name : String
+  - type : String
+}
+
+class Location {
+  - name : String
+  - mining : Collection<Mining>
+  - lumberjacks : Collection<Lumberjack>
+  - herbalism : Collection<Herbalism>
+  - hunting : Collection<Hunting>
+}
+
+class Mining {
+  - name : String
+}
+
+class Lumberjack {
+  - name : String
+}
+
+class Herbalism {
+  - name : String
+}
+
+class Hunting {
+  - name : String
+}
+
+Region "1" *-- "0..*" Mod
+Region "1" *-- "0..*" Settlement
+Region "1" *-- "0..*" Location
+Mod --> ModType
+
+Settlement "1" *-- "0..*" NPC
+Settlement "1" *-- "0..*" District
+Settlement "1" *-- "0..*" Building
+
+Location "1" *-- "0..*" Mining
+Location "1" *-- "0..*" Lumberjack
+Location "1" *-- "0..*" Herbalism
+Location "1" *-- "0..*" Hunting
+
+note bottom of Region
+  The SVG contains placeholder entries
+  "Item 1" to "Item 3" in each group.
+  Replace these with domain-specific data.
+end note
+@enduml
