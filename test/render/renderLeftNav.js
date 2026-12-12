@@ -1,16 +1,18 @@
 
 
 //hero
-import { renderInventory } from "./hero/renderInventory.js";
-
+import { renderHeroFramework } from "./hero/renderHero.js";
 
 //construct
-import { renderRegionsOverview } from "../render/construct/renderRegionsOverview.js";
-import { renderSettlements } from "./construct/renderSettlements.js";
-//import { renderLocations } from "./renderLocations.js";
+import { renderRegionFramework } from "../render/construct/renderRegionsOverview.js";
+import { renderSettlementFramework } from "./construct/renderSettlements.js";
+import { renderDistrictFramework } from "./construct/renderDistricts.js";
+import { renderBuildings } from "./construct/renderBuildings.js";
+import { renderLocationsFramework } from "./construct/renderLocations.js";
 
 //people
-import { renderNpcs } from "./people/renderNpcs.js";
+import { renderNpcFramework } from "./people/renderNpcs.js";
+import { renderQuests } from "./people/renderQuests.js";
 
 //gathering
 import { renderMining } from "./gathering/renderMining_test.js";
@@ -21,9 +23,13 @@ import { renderFishing } from "./gathering/renderFishing.js";
 import { renderScavenge } from "./gathering/renderScavenge.js";
 
 //crafting
+import { renderAlchemy } from "./crafting/renderAlchemy.js";
+import { renderCooking } from "./crafting/renderCooking.js";
+import { renderHideworking } from "./crafting/renderHideworking.js";
+import { renderSewing } from "./crafting/renderSewing.js";
+import { renderSmelting } from "./crafting/renderSmelting.js";
+import { renderWoodworking } from "./crafting/renderWoodworking.js";
 
-import { game } from "../game/game.js";
-import { regionsRegistry } from "../registries/regionsRegistry.js";
 
 
 const navItems = [
@@ -37,21 +43,21 @@ const navItems = [
     {
         type: "item",
         name: "Hero",
-        action: renderInventory
+        action: renderHeroFramework
 
     },
-    {
-        type: "item",
-        name: "Inventory",
-        action: renderInventory
+    // {
+    //     type: "item",
+    //     name: "Inventory",
+    //     action: renderInventory
 
-    },
-    {
-        type: "item",
-        name: "Bank",
-        action: renderInventory
+    // },
+    // {
+    //     type: "item",
+    //     name: "Bank",
+    //     action: renderBank
 
-    },
+    // },
     // construct
     {
         type: "header",
@@ -60,22 +66,27 @@ const navItems = [
     {
         type: "item",
         name: "Regions",
-        action: renderRegionsOverview
+        action: renderRegionFramework
     },
     {
         type: "item",
         name: "Settlements",
-        action: renderSettlements
+        action: renderSettlementFramework
     },
     {
         type: "item",
         name: "Districts",
-        action: "renderDistricts"
+        action: renderDistrictFramework
+    },
+    {
+        type: "item",
+        name: "Locations",
+        action: renderLocationsFramework
     },
     {
         type: "item",
         name: "Buildings",
-        action: "renderBuildings"
+        action: renderBuildings
     },
 
     // people
@@ -86,12 +97,12 @@ const navItems = [
     {
         type: "item",
         name: "NPCs",
-        action: renderNpcs
+        action: renderNpcFramework
     },
     {
         type: "item",
         name: "Quests",
-        action: "renderQuests"
+        action: renderQuests
     },
 
     // gathering
@@ -138,32 +149,32 @@ const navItems = [
     {
         type: "item",
         name: "Smelting",
-        action: "renderSmelting"
+        action: renderSmelting
     },
     {
         type: "item",
         name: "Woodwork",
-        action: "renderWoodwork"
+        action: renderWoodworking
     },
     {
         type: "item",
         name: "Alchemy",
-        action: "renderAlchemy"
+        action: renderAlchemy
     },
     {
         type: "item",
         name: "Hideworking",
-        action: "renderHideworking"
+        action: renderHideworking
     },
     {
         type: "item",
         name: "Sewing",
-        action: "renderSewing"
+        action: renderSewing
     },
     {
         type: "item",
         name: "Cooking",
-        action: "renderCooking"
+        action: renderCooking
     }
 ];
 
@@ -195,7 +206,6 @@ export function renderLeftNav() {
 
             button.addEventListener("click", function() {
 
-                console.log(item.name);
 
                 item.action();
 

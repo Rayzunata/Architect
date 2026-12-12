@@ -46,6 +46,9 @@ export function createGame(){
     region: {
         current: "regionRashar",
     },
+    settlement: {
+        current: "settlementTigris",
+    },
     location: {
         current: "locationMainforest",
     },

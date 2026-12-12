@@ -3,12 +3,70 @@ import { game } from "../../game/game.js";
 import { worldsRegistry } from "../../registries/worldsRegistry.js";
 import { regionsRegistry } from "../../registries/regionsRegistry.js";
 
+export function renderRegionFramework() {
 
-export function renderRegionSelect (){
-    
+    const mainContainer = document.getElementById("mainMiddle");
+    mainContainer.replaceChildren();
+
+    const regionContainer = document.createElement("div");
+    regionContainer.className = "regionContainer";
+    regionContainer.id = "regionContainer";
+
+    const regionTopContainer = document.createElement("div");
+    regionTopContainer.className = "regionTopContainer";
+    regionTopContainer.id = "regionTopContainer";
+    regionTopContainer.innerText = "~ REGIONS ~"
+
+    const regionSelectContainer = document.createElement("div");
+    regionSelectContainer.className = "regionSelectContainer";
+    regionSelectContainer.id = "regionSelectContainer";
+
+    const regionDetailsContainer = document.createElement("div");
+    regionDetailsContainer.className = "regionDetailsContainer";
+    regionDetailsContainer.id = "regionDetailsContainer";
+
+    regionContainer.appendChild(regionTopContainer);
+    regionContainer.appendChild(regionSelectContainer);
+    regionContainer.appendChild(regionDetailsContainer);
+
+    mainContainer.appendChild(regionContainer);
+
+    renderRegionSelect();
 }
 
 
+export function renderRegionSelect() {
+
+    const world = worldsRegistry[game.world.current];
+
+    const selectContainer = document.getElementById("regionSelectContainer");
+
+    selectContainer.replaceChildren();
+
+    // Prüfen, ob Regionen vorhanden sind
+    if (!world.regions || world.regions.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+        emptyMessage.innerText = "Keine Regionen vorhanden.";
+
+        selectContainer.appendChild(emptyMessage);
+        return;
+    }
+
+    for (const regionID of world.regions) {
+
+        const region = regionsRegistry[regionID];
+
+        const regionItem = document.createElement("button");
+        regionItem.className = "button";
+        regionItem.innerText = region.name;
+
+        selectContainer.appendChild(regionItem);
+    }
+}
+
+
+//++++++++++++++++++++++++++++++++++++++ALT++++++++++++++++++++++++++++++++++
 
 export function renderRegionsOverview (){
 

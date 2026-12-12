@@ -7,6 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Architect</title>
 
+    <link rel="stylesheet" href="styles/regions.css">
+    <link rel="stylesheet" href="styles/settlements.css">
+    <link rel="stylesheet" href="styles/districts.css">
+    <link rel="stylesheet" href="styles/locations.css">
+    <link rel="stylesheet" href="styles/npcs.css">
+    <link rel="stylesheet" href="styles/hero.css">
+
     <style>
         :root {
             /* Backgrounds */
@@ -70,7 +77,7 @@
             height: 100vh;
 
             grid-template-columns: 210px 1fr;
-            grid-template-rows: 50px 1fr 50px;
+            grid-template-rows: 65px 1fr 50px;
 
             grid-template-areas:
                 "head head"
@@ -89,6 +96,9 @@
 
             border-radius: 10px;
             border: 2px solid var(--accent-gold);
+
+            display: flex;
+            gap: 5px;
         }
         .mainLeft {
             grid-area: left;
@@ -143,6 +153,7 @@
             padding-left: 2px;
             color: var(--text-primary);
             cursor: pointer;
+            font-weight: bold;
             
         }
 /* ########################################## REGIONEN ÜBERSICHT #####################################################*/
