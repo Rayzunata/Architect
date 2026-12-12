@@ -1,0 +1,220 @@
+
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architect</title>
+
+    <style>
+        :root {
+            /* Backgrounds */
+            --bg-main: #29251F;
+            --bg-navigation: #40382D;
+            --bg-panel: #574936;
+
+            /* Surfaces */
+            /* --surface-paper: #D8C5A0;
+            --surface-light: #E9DCC0; */
+            --surface-wood: #855E45;
+            --surface-sandstone: #cbb991;
+            --surface-pergament: #e8d8b5;
+            --surface-ivory: #f2e9d5;
+
+            /* Entity Colors */
+            --entity-settlement: #527A86;
+            --entity-location: #9A8254;
+            --entity-npc: #94647A;
+
+            /* Text */
+            --text-primary: #E9DCC0;
+            --text-secondary: #E1C58E;
+            --text-dark: #40382D;
+
+            /* Accents */
+            --accent-gold: #B58A45;
+            --accent-copper: #A65F42;
+            --accent-olive: #78805A;
+            --accent-forest: #65745C;
+
+            /* Borders */
+            --border-dark: #746047;
+            --border-gold: #B58A45;
+
+            /* States */
+            --success: #65745C;
+            --warning: #B58A45;
+            --danger: #A65F42;
+
+            /* Effects */
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            }
+/* #####################################################################################################################*/  
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text-secondary);
+        }
+
+        .gameContainer {
+            display: grid;
+
+            width: 100%;
+            height: 100vh;
+
+            grid-template-columns: 210px 1fr;
+            grid-template-rows: 50px 1fr 50px;
+
+            grid-template-areas:
+                "head head"
+                "left middle"
+                "footer footer";
+
+            gap: 5px;
+            padding: 5px;
+
+            background: var(--bg-main);
+        }
+
+        .mainHead {
+            grid-area: head;
+            background: var(--bg-navigation);
+
+            border-radius: 10px;
+            border: 2px solid var(--accent-gold);
+        }
+        .mainLeft {
+            grid-area: left;
+            background: var(--bg-navigation);
+
+            border-radius: 10px;
+            border: 2px solid var(--accent-gold);
+
+            overflow: auto;
+        }
+        .leftNavContainer {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: nowrap;
+        }
+        .navHeader{
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 20px 0 8px 0;
+            padding-left: 10px;
+            color: #888;
+        }
+        .mainMiddle {
+            grid-area: middle;
+            background: var(--bg-navigation);
+
+            border-radius: 10px;
+            border: 2px solid var(--accent-gold);
+        }  
+        .mainFooter {
+            grid-area: footer;
+            background: var(--bg-navigation);
+
+            border-radius: 10px;
+            border: 2px solid var(--accent-gold);
+        }
+
+/* #####################################################################################################################*/ 
+
+        .button{
+            background: var(--bg-panel);
+            color: var(--text-secondary);
+            border: 1px solid var(--surface-sandstone);
+            margin: 2px;
+            font-size: small;
+            
+        }
+        .button:hover{
+            border: 1px solid var(--border-gold);
+            border-left: 3px solid var(--border-gold);
+            padding-left: 2px;
+            color: var(--text-primary);
+            cursor: pointer;
+            
+        }
+/* ########################################## REGIONEN ÜBERSICHT #####################################################*/
+        
+        .regionDiv{
+
+            display: flex;
+            gap: 10px;
+
+            padding: 5px;
+            /* justify-content: space-between; */
+            
+        }
+        .regionCard{
+            /* width: 20px;
+            height: 20px; */
+            border: 2px solid var(--accent-gold);
+            border-radius: 5px;
+            flex: 0 0 200px;
+            box-sizing: border-box;
+            
+            background: var(--bg-panel);
+
+        }
+            .regionCard h2{
+                padding: 0px;
+                margin: 0px;
+
+            }
+
+            .regionDesc{
+
+            }
+
+
+
+/* #####################################################################################################################*/ 
+
+        h2{
+            color: var(--text-primary);
+        }
+
+    </style>
+</head>
+<body>
+    <div id="gameContainer" class="gameContainer">
+
+        <div id="mainHead" class="mainHead">
+            
+
+        </div>
+
+        <div id="mainLeft" class="mainLeft">
+            
+            <div id="leftNavContainer" class="leftNavContainer">
+
+            </div>
+            
+        </div>
+
+        <div id="mainMiddle" class="mainMiddle">
+           
+        </div>
+
+        <div id="mainFooter" class="mainFooter">
+            
+        </div>
+
+    </div>
+</body>
+<script type="module" src="main.js">
+
+
+</script>
+</html>

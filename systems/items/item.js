@@ -167,7 +167,8 @@ export const item = {
                 prefix,
                 suffix,
                 rarity,
-                quality
+                quality,
+                
             ] = id.split(':');
 
             return item.createItem({
@@ -178,11 +179,12 @@ export const item = {
                 prefix,
                 suffix,
                 rarity,
-                quality: Number(quality)
+                quality: Number(quality),
+                
             });
         },
 //##################################################################################################
-        addItemToInventory(item, inventory){
+        addItemToInventory(item,amount, inventory){
                     console.log(item);
                     let existing = null;
                     
@@ -194,7 +196,8 @@ export const item = {
                         }
                         
                         if (existing) {
-                            existing.amount += item.amount;
+                            existing.amount += amount;
+                            
                             //addLogMessage(existing);
                             console.log("Anzahl ++");
                         } else {
