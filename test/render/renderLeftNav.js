@@ -1,5 +1,4 @@
 
-import {renderRegionFramework, renderRegionSelect} from "./renderRegion_OLD.js";
 
 //hero
 import { renderInventory } from "./hero/renderInventory.js";
