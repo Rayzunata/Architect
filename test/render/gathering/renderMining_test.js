@@ -2,15 +2,18 @@
 import { oreRegistry } from "../../registries/oreRegistryNEW.js";
 
 
-export function renderMining() {
+import { createFramework } from "../buildFramework.js";
 
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
+export function renderMiningFramework() {
 
-    const header = document.createElement("h2");
-    header.innerText ="Mining";
+    createFramework({
+        frameworkName: "mining",
+        title: "~ Mining ~",
 
-    container.appendChild(header);
+        onRender: renderMiningSelect
+    });
+}
 
-
+function renderMiningSelect(){
+    
 }

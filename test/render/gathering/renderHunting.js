@@ -2,15 +2,18 @@
 import { oreRegistry } from "../../registries/oreRegistryNEW.js";
 
 
-export function renderHunting() {
+import { createFramework } from "../buildFramework.js";
 
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
+export function renderHuntingFramework() {
 
-    const header = document.createElement("h2");
-    header.innerText ="Hunting";
+    createFramework({
+        frameworkName: "hunting",
+        title: "~ Hunting ~",
 
-    container.appendChild(header);
+        onRender: renderHuntingSelect
+    });
+}
 
-
+function renderHuntingSelect(){
+    
 }

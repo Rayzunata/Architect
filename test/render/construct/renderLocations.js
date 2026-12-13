@@ -4,35 +4,16 @@ import { regionsRegistry } from "../../registries/regionsRegistry.js";
 import { locationsRegistry } from "../../registries/locationsRegistry.js";
 
 
+import { createFramework } from "../buildFramework.js";
+
 export function renderLocationsFramework() {
 
-    const mainContainer = document.getElementById("mainMiddle");
-    mainContainer.replaceChildren();
+    createFramework({
+        frameworkName: "location",
+        title: "~ Locations ~",
 
-    const locationContainer = document.createElement("div");
-    locationContainer.className = "locationContainer";
-    locationContainer.id = "locationContainer";
-
-    const locationTopContainer = document.createElement("div");
-    locationTopContainer.className = "locationTopContainer";
-    locationTopContainer.id = "locationTopContainer";
-    locationTopContainer.innerText = "~ LOCATIONS ~"
-
-    const locationSelectContainer = document.createElement("div");
-    locationSelectContainer.className = "locationSelectContainer";
-    locationSelectContainer.id = "locationSelectContainer";
-
-    const locationDetailsContainer = document.createElement("div");
-    locationDetailsContainer.className = "locationDetailsContainer";
-    locationDetailsContainer.id = "locationDetailsContainer";
-
-    locationContainer.appendChild(locationTopContainer);
-    locationContainer.appendChild(locationSelectContainer);
-    locationContainer.appendChild(locationDetailsContainer);
-
-    mainContainer.appendChild(locationContainer);
-
-    renderLocationSelect();
+        onRender: renderLocationSelect
+    });
 }
 
 

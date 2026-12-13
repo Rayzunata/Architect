@@ -3,35 +3,16 @@ import { game } from "../../game/game.js";
 import { worldsRegistry } from "../../registries/worldsRegistry.js";
 import { regionsRegistry } from "../../registries/regionsRegistry.js";
 
+import { createFramework } from "../buildFramework.js";
+
 export function renderRegionFramework() {
 
-    const mainContainer = document.getElementById("mainMiddle");
-    mainContainer.replaceChildren();
+    createFramework({
+        frameworkName: "region",
+        title: "~ Regions ~",
 
-    const regionContainer = document.createElement("div");
-    regionContainer.className = "regionContainer";
-    regionContainer.id = "regionContainer";
-
-    const regionTopContainer = document.createElement("div");
-    regionTopContainer.className = "regionTopContainer";
-    regionTopContainer.id = "regionTopContainer";
-    regionTopContainer.innerText = "~ REGIONS ~"
-
-    const regionSelectContainer = document.createElement("div");
-    regionSelectContainer.className = "regionSelectContainer";
-    regionSelectContainer.id = "regionSelectContainer";
-
-    const regionDetailsContainer = document.createElement("div");
-    regionDetailsContainer.className = "regionDetailsContainer";
-    regionDetailsContainer.id = "regionDetailsContainer";
-
-    regionContainer.appendChild(regionTopContainer);
-    regionContainer.appendChild(regionSelectContainer);
-    regionContainer.appendChild(regionDetailsContainer);
-
-    mainContainer.appendChild(regionContainer);
-
-    renderRegionSelect();
+        onRender: renderRegionSelect
+    });
 }
 
 

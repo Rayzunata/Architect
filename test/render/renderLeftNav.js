@@ -15,12 +15,12 @@ import { renderNpcFramework } from "./people/renderNpcs.js";
 import { renderQuests } from "./people/renderQuests.js";
 
 //gathering
-import { renderMining } from "./gathering/renderMining_test.js";
-import { renderLumberjack } from "./gathering/renderLumberjack.js";
-import { renderHerbalism } from "./gathering/renderHerbalism.js";
-import { renderHunting } from "./gathering/renderHunting.js";
-import { renderFishing } from "./gathering/renderFishing.js";
-import { renderScavenge } from "./gathering/renderScavenge.js";
+import { renderMiningFramework } from "./gathering/renderMining_test.js";
+import { renderLumberjackFramework } from "./gathering/renderLumberjack.js";
+import { renderHerbalismFramework } from "./gathering/renderHerbalism.js";
+import { renderHuntingFramework } from "./gathering/renderHunting.js";
+import { renderFishingFramework } from "./gathering/renderFishing.js";
+import { renderScavengeFramework } from "./gathering/renderScavenge.js";
 
 //crafting
 import { renderAlchemy } from "./crafting/renderAlchemy.js";
@@ -46,18 +46,7 @@ const navItems = [
         action: renderHeroFramework
 
     },
-    // {
-    //     type: "item",
-    //     name: "Inventory",
-    //     action: renderInventory
 
-    // },
-    // {
-    //     type: "item",
-    //     name: "Bank",
-    //     action: renderBank
-
-    // },
     // construct
     {
         type: "header",
@@ -113,32 +102,32 @@ const navItems = [
     {
         type: "item",
         name: "Mining",
-        action: renderMining
+        action: renderMiningFramework
     },
     {
         type: "item",
         name: "Lumberjack",
-        action: renderLumberjack
+        action: renderLumberjackFramework
     },
     {
         type: "item",
         name: "Herbalism",
-        action: renderHerbalism
+        action: renderHerbalismFramework
     },
     {
         type: "item",
         name: "Hunting",
-        action: renderHunting
+        action: renderHuntingFramework
     },
     {
         type: "item",
         name: "Fishing",
-        action: renderFishing
+        action: renderFishingFramework
     },
     {
         type: "item",
         name: "Scavenge",
-        action: renderScavenge
+        action: renderScavengeFramework
     },
 
     // crafting

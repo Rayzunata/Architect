@@ -2,15 +2,18 @@
 import { oreRegistry } from "../../registries/oreRegistryNEW.js";
 
 
-export function renderLumberjack() {
+import { createFramework } from "../buildFramework.js";
 
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
+export function renderLumberjackFramework() {
 
-    const header = document.createElement("h2");
-    header.innerText ="Lumberjack";
+    createFramework({
+        frameworkName: "lumberjack",
+        title: "~ Lumberjack ~",
 
-    container.appendChild(header);
+        onRender: renderLumberjackSelect
+    });
+}
 
-
+function renderLumberjackSelect(){
+    
 }

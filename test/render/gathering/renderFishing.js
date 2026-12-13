@@ -1,16 +1,21 @@
+import { game } from "../../game/game.js";
 
-import { oreRegistry } from "../../registries/oreRegistryNEW.js";
+import { locationsRegistry } from "../../registries/locationsRegistry.js";
+
+import { createFramework } from "../buildFramework.js";
+
+export function renderFishingFramework() {
+
+    createFramework({
+        frameworkName: "fishing",
+        title: "~ Fishing ~",
+
+        onRender: renderFishingSelect
+    });
+}
 
 
-export function renderFishing() {
-
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
-
-    const header = document.createElement("h2");
-    header.innerText ="Fishing";
-
-    container.appendChild(header);
+export function renderFishingSelect() {
 
 
 }

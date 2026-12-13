@@ -3,36 +3,21 @@ import { game } from "../../game/game.js";
 import { settlementsRegistry } from "../../registries/settlementsRegistry.js";
 import { districtsRegistry } from "../../registries/districtsRegistry.js";
 
+
+import { createFramework } from "../buildFramework.js";
+
 export function renderDistrictFramework() {
 
-    const mainContainer = document.getElementById("mainMiddle");
-    mainContainer.replaceChildren();
+    createFramework({
+        frameworkName: "district",
+        title: "~ Districts ~",
 
-    const districtContainer = document.createElement("div");
-    districtContainer.className = "districtContainer";
-    districtContainer.id = "districtContainer";
+        onRender: renderDistrictSelect
+    });
 
-    const districtTopContainer = document.createElement("div");
-    districtTopContainer.className = "districtTopContainer";
-    districtTopContainer.id = "districtTopContainer";
-    districtTopContainer.innerText = "~ DISTRICTS ~"
 
-    const districtSelectContainer = document.createElement("div");
-    districtSelectContainer.className = "districtSelectContainer";
-    districtSelectContainer.id = "districtSelectContainer";
-
-    const districtDetailsContainer = document.createElement("div");
-    districtDetailsContainer.className = "districtDetailsContainer";
-    districtDetailsContainer.id = "districtDetailsContainer";
-
-    districtContainer.appendChild(districtTopContainer);
-    districtContainer.appendChild(districtSelectContainer);
-    districtContainer.appendChild(districtDetailsContainer);
-
-    mainContainer.appendChild(districtContainer);
-
-    renderDistrictSelect();
 }
+
 
 
 export function renderDistrictSelect() {

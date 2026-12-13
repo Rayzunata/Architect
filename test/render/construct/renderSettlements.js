@@ -3,35 +3,16 @@ import { game } from "../../game/game.js";
 import { regionsRegistry } from "../../registries/regionsRegistry.js";
 import { settlementsRegistry } from "../../registries/settlementsRegistry.js"
 
+import { createFramework } from "../buildFramework.js";
+
 export function renderSettlementFramework() {
 
-    const mainContainer = document.getElementById("mainMiddle");
-    mainContainer.replaceChildren();
+    createFramework({
+        frameworkName: "settlement",
+        title: "~ Settlements ~",
 
-    const settlementContainer = document.createElement("div");
-    settlementContainer.className = "settlementContainer";
-    settlementContainer.id = "settlementContainer";
-
-    const settlementTopContainer = document.createElement("div");
-    settlementTopContainer.className = "settlementTopContainer";
-    settlementTopContainer.id = "settlementTopContainer";
-    settlementTopContainer.innerText = "~ SETTLEMENTS ~"
-
-    const settlementSelectContainer = document.createElement("div");
-    settlementSelectContainer.className = "settlementSelectContainer";
-    settlementSelectContainer.id = "settlementSelectContainer";
-
-    const settlementDetailsContainer = document.createElement("div");
-    settlementDetailsContainer.className = "settlementDetailsContainer";
-    settlementDetailsContainer.id = "settlementDetailsContainer";
-
-    settlementContainer.appendChild(settlementTopContainer);
-    settlementContainer.appendChild(settlementSelectContainer);
-    settlementContainer.appendChild(settlementDetailsContainer);
-
-    mainContainer.appendChild(settlementContainer);
-
-    renderSettlementSelect();
+        onRender: renderSettlementSelect
+    });
 }
 
 

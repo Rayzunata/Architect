@@ -1,16 +1,23 @@
+import { game } from "../../game/game.js";
 
-import { oreRegistry } from "../../registries/oreRegistryNEW.js";
+import { locationsRegistry } from "../../registries/locationsRegistry.js";
 
 
-export function renderHerbalism() {
+import { createFramework } from "../buildFramework.js";
 
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
+export function renderHerbalismFramework() {
 
-    const header = document.createElement("h2");
-    header.innerText ="Herbalism";
+    createFramework({
+        frameworkName: "herbalism",
+        title: "~ Herbalism ~",
 
-    container.appendChild(header);
+        onRender: renderHerbalismSelect
+    });
+}
+
+
+
+export function renderHerbalismSelect() {
 
 
 }

@@ -2,15 +2,18 @@
 import { oreRegistry } from "../../registries/oreRegistryNEW.js";
 
 
-export function renderScavenge() {
+import { createFramework } from "../buildFramework.js";
 
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
+export function renderScavengeFramework() {
 
-    const header = document.createElement("h2");
-    header.innerText ="Scavenge";
+    createFramework({
+        frameworkName: "scavenge",
+        title: "~ Scavenge ~",
 
-    container.appendChild(header);
+        onRender: renderScavengeSelect
+    });
+}
 
-
+function renderScavengeSelect(){
+    
 }
