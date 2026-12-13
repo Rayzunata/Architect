@@ -7,7 +7,8 @@ export const locationsRegistry = {
         activities:["mining"],
         resources: {
         mining: [
-                { id: "iron", chance: 50 }
+                "copperOre",
+                "ironOre",
             ],
     }
 }),
@@ -17,15 +18,17 @@ export const locationsRegistry = {
         description: "Wald der Mainregion",
         activities:[
             "mining",
-            "woodcutting",
+            "lumberjack",
             "herbalism",
         ],
         resources:{
             mining: [
-                { id: "iron", chance: 50 }
+                "copperOre",
+                "ironOre",
             ],
-            woodcutting: [
-                { id: "oak", chance: 70 }
+            lumberjack: [
+                "oakLog",
+                "redwoodLog",
             ]
         },
     }),
@@ -45,6 +48,10 @@ export const locationsRegistry = {
 
         ],
         resources:{
+            mining: [
+                "copperOre",
+                "ironOre",
+            ],
 
         },
         img : "/img/missing_artwork.png",
@@ -68,6 +75,10 @@ export const locationsRegistry = {
 
         ],
         resources:{
+            mining: [
+                "copperOre",
+                "ironOre",
+            ],
 
         },
         img : "/img/missing_artwork.png",
