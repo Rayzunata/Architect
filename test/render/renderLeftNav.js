@@ -31,7 +31,7 @@ import { renderSmelting } from "./crafting/renderSmelting.js";
 import { renderWoodworking } from "./crafting/renderWoodworking.js";
 
 
-
+//######################### Zukünftig in constantsNavLeft überführen####################################
 const navItems = [
 
     //hero
