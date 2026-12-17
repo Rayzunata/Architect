@@ -7,7 +7,7 @@ import { renderHeroFramework } from "./hero/renderHero.js";
 import { renderRegionFramework } from "../render/construct/renderRegionsOverview.js";
 import { renderSettlementFramework } from "./construct/renderSettlements.js";
 import { renderDistrictFramework } from "./construct/renderDistricts.js";
-import { renderBuildings } from "./construct/renderBuildings.js";
+import { renderBuildingsFramework } from "./construct/renderBuildings.js";
 import { renderLocationsFramework } from "./construct/renderLocations.js";
 
 //people
@@ -32,25 +32,30 @@ import { renderWoodworking } from "./crafting/renderWoodworking.js";
 
 
 
+
+
 const navItems = [
 
     //hero
     {
         type: "header",
-        name: "Hero"
+        name: "Hero",
+        icon: "../img/icons/logo.svg",
 
     },
     {
         type: "item",
         name: "Hero",
-        action: renderHeroFramework
+        action: renderHeroFramework,
+        icon: "../img/icons/iconLocation.svg",
 
     },
 
     // construct
     {
         type: "header",
-        name: "Construct"
+        name: "Construct",
+        icon: "../img/icons/logo.svg",
     },
     {
         type: "item",
@@ -75,13 +80,14 @@ const navItems = [
     {
         type: "item",
         name: "Buildings",
-        action: renderBuildings
+        action: renderBuildingsFramework
     },
 
     // people
     {
         type: "header",
-        name: "People"
+        name: "People",
+        icon: "../img/icons/logo.svg",
     },
     {
         type: "item",
@@ -97,7 +103,8 @@ const navItems = [
     // gathering
     {
         type: "header",
-        name: "Gathering"
+        name: "Gathering",
+        icon: "../img/icons/logo.svg",
     },
     {
         type: "item",
@@ -133,7 +140,8 @@ const navItems = [
     // crafting
     {
         type: "header",
-        name: "Crafting"
+        name: "Crafting",
+        icon: "../img/icons/logo.svg",
     },
     {
         type: "item",
@@ -176,31 +184,49 @@ export function renderLeftNav() {
         // Überschrift
         if (item.type === "header") {
 
-            const heading = document.createElement("h3");
+            const navHeaderContainer = document.createElement("div");
+            navHeaderContainer.className = "navHeaderContainer";
 
+            const heading = document.createElement("h3");
             heading.textContent = item.name;
             heading.className = "navHeader";
 
-            nav.appendChild(heading);
+            const icon = document.createElement("img");
+            icon.src = item.icon;
+            icon.className = "navIcons";
+
+            navHeaderContainer.appendChild(icon);
+            navHeaderContainer.appendChild(heading);
+            nav.appendChild(navHeaderContainer);
+            
 
         }
 
         // Normaler Menüpunkt
         else if (item.type === "item") {
 
-            const button = document.createElement("button");
+            const navItemContainer = document.createElement("div");
+            navItemContainer.className = "navItemContainer";
 
-            button.textContent = item.name;
-            button.className = "button";
+            const leftNavButton = document.createElement("button");
+            leftNavButton.textContent = item.name;
+            leftNavButton.className = "leftNavButton";
 
-            button.addEventListener("click", function() {
+            const icon = document.createElement("img");
+            icon.src = item.icon;
+            icon.className = "navIcons";
+
+            leftNavButton.addEventListener("click", function() {
 
 
                 item.action();
 
             });
 
-            nav.appendChild(button);
+            navItemContainer.appendChild(icon);
+            navItemContainer.appendChild(leftNavButton);
+            
+            nav.appendChild(navItemContainer);
 
         }
 

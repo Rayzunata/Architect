@@ -7,6 +7,9 @@ const defaultCity = {
     img: "TESTIMG.png",
     wealth: 1,
     faction: "architekt",
+    buildings: [
+        "default",
+    ],
     npcs: ["npcDefaultNpc"],
     modifiers: ["cold"],
     quests: [

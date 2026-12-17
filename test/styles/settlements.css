@@ -14,6 +14,7 @@
 .settlementTopContainer {
     grid-column: 1 / 3;
     min-height: 50px;
+    margin: 5px;
 
     /* debug */
     border: 2px solid fuchsia;
@@ -25,6 +26,7 @@
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
+    margin: 5px;
 
     /* debug */
     border: 2px solid fuchsia;
@@ -33,6 +35,7 @@
 .settlementDetailsContainer {
     grid-column: 2;
     min-height: 50px;
+    margin: 5px;
 
     /* debug */
     border: 2px solid fuchsia;

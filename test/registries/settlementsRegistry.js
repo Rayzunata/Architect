@@ -95,6 +95,9 @@ export const settlementsRegistry = {
             "districtTigrisHousingMidclass",
             "districtTigrisHousingPoorclass",
          ],
+         buildings:[
+            "forge",
+        ],
         locations: [
                 
         ],
