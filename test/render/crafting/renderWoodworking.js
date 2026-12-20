@@ -1,15 +1,23 @@
+import { game } from "../../game/game.js";
+
+import { locationsRegistry } from "../../registries/locationsRegistry.js";
+
+
+import { createFramework } from "../buildFramework.js";
+
+export function renderWoodworkingFramework() {
+
+    createFramework({
+        frameworkName: "woodworking",
+        title: "~ Woodworking ~",
+
+        onRender: renderWoodworkingSelect
+    });
+}
 
 
 
-export function renderWoodworking() {
-
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
-
-    const header = document.createElement("h2");
-    header.innerText ="Woodworking";
-
-    container.appendChild(header);
+export function renderWoodworkingSelect() {
 
 
 }

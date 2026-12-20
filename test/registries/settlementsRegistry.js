@@ -97,6 +97,7 @@ export const settlementsRegistry = {
          ],
          buildings:[
             "forge",
+            "sawmill",
         ],
         locations: [
                 

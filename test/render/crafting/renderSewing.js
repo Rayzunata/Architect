@@ -1,15 +1,23 @@
+import { game } from "../../game/game.js";
+
+import { locationsRegistry } from "../../registries/locationsRegistry.js";
+
+
+import { createFramework } from "../buildFramework.js";
+
+export function renderSewingFramework() {
+
+    createFramework({
+        frameworkName: "sewing",
+        title: "~ Sewing ~",
+
+        onRender: renderSewingSelect
+    });
+}
 
 
 
-export function renderSewing() {
-
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
-
-    const header = document.createElement("h2");
-    header.innerText ="Sewing";
-
-    container.appendChild(header);
+export function renderSewingSelect() {
 
 
 }

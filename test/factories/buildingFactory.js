@@ -20,6 +20,11 @@ const defaults = {
 
     skill: "none",
 
+    modifiers : [
+        "",
+
+    ],
+
     bonus: "", // name oder id
     bonusvalue: "", // wert
     bonusmodifier: "", // add, subtr, mult, div

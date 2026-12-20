@@ -1,15 +1,23 @@
+import { game } from "../../game/game.js";
+
+import { locationsRegistry } from "../../registries/locationsRegistry.js";
+
+
+import { createFramework } from "../buildFramework.js";
+
+export function renderHideworkingFramework() {
+
+    createFramework({
+        frameworkName: "hideworking",
+        title: "~ Hideworking ~",
+
+        onRender: renderHideworkingSelect
+    });
+}
 
 
 
-export function renderHideworking() {
-
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
-
-    const header = document.createElement("h2");
-    header.innerText ="Hideworking";
-
-    container.appendChild(header);
+export function renderHideworkingSelect() {
 
 
 }

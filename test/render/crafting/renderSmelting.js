@@ -1,15 +1,23 @@
+import { game } from "../../game/game.js";
+
+import { locationsRegistry } from "../../registries/locationsRegistry.js";
+
+
+import { createFramework } from "../buildFramework.js";
+
+export function renderSmeltingFramework() {
+
+    createFramework({
+        frameworkName: "smelting",
+        title: "~ Smelting ~",
+
+        onRender: renderSmeltingSelect
+    });
+}
 
 
 
-export function renderSmelting() {
-
-    const container = document.getElementById("mainMiddle");
-    container.replaceChildren();
-
-    const header = document.createElement("h2");
-    header.innerText ="Smelting";
-
-    container.appendChild(header);
+export function renderSmeltingSelect() {
 
 
 }
