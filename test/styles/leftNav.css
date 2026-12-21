@@ -53,10 +53,11 @@
             
         }
         .leftNavButton.active{
-            border: 1px solid var(--border-gold);
-            border-left: 3px solid var(--border-gold);
+            border: 1px solid var(--active-border);
+            border-left: 3px solid var(--active-border);
             padding-left: 2px;
-            color: var(--text-primary);
+            color: var(--active-text);
+            background-color: var(--active-bg);
             cursor: pointer;
             font-weight: bold;
             

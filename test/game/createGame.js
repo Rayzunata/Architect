@@ -47,10 +47,10 @@ export function createGame(){
         current: "regionRashar",
     },
     settlement: {
-        current: "settlementTigris",
+        current: "Keine Stadt gewählt",
     },
     location: {
-        current: "locationMainforest",
+        current: null,
     },
 
     crafting: {

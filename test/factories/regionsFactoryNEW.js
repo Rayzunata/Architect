@@ -17,7 +17,7 @@ const defaults = {
     description: "Der Ursprung aller Regionen",
     biome: "biomDefault",
     climate: "climateCold",
-    civilization: null,
+    civilization: "default",
     wealth: null,
     modifiers: [],
     settlements: ["defaultCity"],

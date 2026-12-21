@@ -65,10 +65,11 @@
             
         }
         .regionSelectButton.active{
-            border: 1px solid var(--border-gold);
-            border-left: 3px solid var(--border-gold);
+            border: 1px solid var(--active-border);
+            border-left: 3px solid var(--active-border);
             padding-left: 2px;
-            color: var(--text-primary);
+            color: var(--active-text);
+            background-color: var(--active-bg);
             cursor: pointer;
             font-weight: bold;
             
@@ -103,18 +104,18 @@
         
     }
     .setRegionButton{
-        background: var(--bg-panel);
-        color: var(--text-secondary);
-        border: 1px solid var(--surface-sandstone);
+        background-color: var(--success-bg);
+        color: var(--success-text);
+        border: 1px solid var(--success-border);
         margin: 5px;
         font-size: small;
         text-align: left;
     }
     .setRegionButton:hover{
-            border: 1px solid var(--border-gold);
-            border-left: 3px solid var(--border-gold);
+            border: 1px solid var(--success-border);
+            border-left: 3px solid var(--success-border);
             padding-left: 2px;
-            color: var(--text-primary);
+            color: var(--success-text);
             cursor: pointer;
             font-weight: bold;
             
@@ -145,22 +146,72 @@
 
     }
     .regionDescription{
+        display: flex;
         /* debug */
-        border: 2px solid fuchsia;
+        /* border: 2px solid fuchsia; */
 
     }
+        .regionDescriptionLable{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .regionDescriptionText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
     .regionBiome{
+        display: flex;
         /* debug */
-        border: 2px solid fuchsia;
+        /* border: 2px solid fuchsia; */
 
     }
+        .regionBiomeLable{
+            margin: 0px;
+            font-size: small;
+        }
+        .regionBiomeText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
     .regionClimate{
+        display: flex;
         /* debug */
-        border: 2px solid fuchsia;
+        /* border: 2px solid fuchsia; */
 
     }
-    .regionCivilization{
-        /* debug */
-        border: 2px solid fuchsia;
+        .regionClimateLable{
+            margin: 0px;
+            font-size: small;
 
+        }
+        .regionClimateText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+    .regionCivilization{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .regionCivilizationLable{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .regionCivilizationText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .lineSepparation{
+        border: 1px solid var(--accent-gold);
+        width: 80%;
     }

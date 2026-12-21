@@ -59,7 +59,7 @@ export const regionsRegistry = {
         description: "Weite Lande Reiche Städte",
         biome: "biomPlains",
         climate: "climateCold",
-        civilization: null,
+        civilization: "frontier",
         //Array`s
         modifiers: [
             "cold",

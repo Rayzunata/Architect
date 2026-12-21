@@ -2,6 +2,9 @@
 import { game } from "../../game/game.js";
 import { worldsRegistry } from "../../registries/worldsRegistry.js";
 import { regionsRegistry } from "../../registries/regionsRegistry.js";
+import { biomeRegistry } from "../../registries/biomeRegistry.js";
+import { climateRegistry } from "../../registries/climateRegistry.js";
+import { civilizationRegistry } from "../../registries/civilizationRegistry.js"
 
 import { currentRegion } from "../../systems/currentRegion.js";
 
@@ -97,30 +100,78 @@ function renderRegionDetails (region){
     //##############################
 
 
-    const regionImg = document.createElement("img");
-    regionImg.className = "regionImg";
-    regionImg.innerText = region.img; //testweise
-    regionImg.src = region.img;
+    // IMAGE
+    // const regionImg = document.createElement("img");
+    // regionImg.className = "regionImg";
+    // regionImg.innerText = region.img;
+    // regionImg.src = region.img;
+
 
     const regionDescription = document.createElement("div");
     regionDescription.className = "regionDescription";
-    regionDescription.innerText = region.description;
 
-    const regionId = document.createElement("div");
-    regionId.className = "regionId";
-    regionId.innerText = region.id;
+        const regionDescriptionLable = document.createElement("p");
+        regionDescriptionLable.className = "regionDescriptionLable";
+        regionDescriptionLable.innerText = "Descr.: ";
+
+        const regionDescriptionText = document.createElement("p");
+        regionDescriptionText.className = "regionDescriptionText";
+        regionDescriptionText.innerText = region.description;
+
+        regionDescription.appendChild(regionDescriptionLable);
+        regionDescription.appendChild(regionDescriptionText);
+        regionView.appendChild(regionDescription);
+
 
     const regionBiome = document.createElement("div");
     regionBiome.className = "regionBiome";
-    regionBiome.innerText = region.biome;
+    
+        const regionBiomeLable = document.createElement("p");
+        regionBiomeLable.className = "regionBiomeLable";
+        regionBiomeLable.innerText = "Biome: ";
+
+        const regionBiomeText = document.createElement("p");
+        regionBiomeText.className = "regionBiomeText";
+        regionBiomeText.innerText = biomeRegistry[region.biome].name;
+
+        regionBiome.appendChild(regionBiomeLable);
+        regionBiome.appendChild(regionBiomeText);
+        regionView.appendChild(regionBiome);
 
     const regionClimate = document.createElement("div");
     regionClimate.className = "regionClimate";
-    regionClimate.innerText = region.climate;
+
+        const regionClimateLable = document.createElement("p");
+        regionClimateLable.className = "regionClimateLable";
+        regionClimateLable.innerText = "Klima: ";
+
+        const regionClimateText = document.createElement("p");
+        regionClimateText.className = "regionClimateText";
+        regionClimateText.innerText = climateRegistry[region.climate].name;
+
+        regionClimate.appendChild(regionClimateLable);
+        regionClimate.appendChild(regionClimateText);
+        regionView.appendChild(regionClimate);
+    
 
     const regionCivilization = document.createElement("div");
     regionCivilization.className = "regionCivilization";
-    regionCivilization.innerText = region.civilization;
+
+        const regionCivilizationLable = document.createElement("p");
+        regionCivilizationLable.className = "regionCivilizationLable";
+        regionCivilizationLable.innerText = "Civ: ";
+
+        const regionCivilizationText = document.createElement("p");
+        regionCivilizationText.className = "regionCivilizationText";
+        regionCivilizationText.innerText = civilizationRegistry[region.civilization].name;
+
+        regionCivilization.appendChild(regionCivilizationLable);
+        regionCivilization.appendChild(regionCivilizationText);
+        regionView.appendChild(regionCivilization);
+
+    const lineSepparation = document.createElement("hr");
+    lineSepparation.className = "lineSepparation";
+    regionView.appendChild(lineSepparation);
 
 
 
