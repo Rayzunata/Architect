@@ -31,3 +31,33 @@
             margin-right: 5px;
             margin-left: 5px;
         }
+
+        .leftNavButton{
+            background: var(--bg-panel);
+            color: var(--text-secondary);
+            border: 1px solid var(--surface-sandstone);
+            margin: 5px;
+            font-size: small;
+            text-align: left;
+            width: 80%;
+            height: 80%;
+            
+        }
+        .leftNavButton:hover{
+            border: 1px solid var(--border-gold);
+            border-left: 3px solid var(--border-gold);
+            padding-left: 2px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }
+        .leftNavButton.active{
+            border: 1px solid var(--border-gold);
+            border-left: 3px solid var(--border-gold);
+            padding-left: 2px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }

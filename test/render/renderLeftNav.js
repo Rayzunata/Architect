@@ -49,7 +49,7 @@ const navItems = [
         name: "Hero",
         action: renderHeroFramework,
         icon: imgPath + "iconHero.svg",
-
+        active: false,
     },
 
     // construct
@@ -63,30 +63,35 @@ const navItems = [
         name: "Regions",
         action: renderRegionFramework,
         icon: imgPath + "iconRegion.svg",
+        active: true,
     },
     {
         type: "item",
         name: "Settlements",
         action: renderSettlementFramework,
         icon: imgPath + "iconCity.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Districts",
         action: renderDistrictFramework,
         icon: imgPath + "iconTrade.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Locations",
         action: renderLocationsFramework,
         icon: imgPath + "iconLocation.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Buildings",
         action: renderBuildingsFramework,
         icon: imgPath + "iconBuildings.svg",
+        active: false,
     },
 
     // people
@@ -100,12 +105,14 @@ const navItems = [
         name: "NPCs",
         action: renderNpcFramework,
         icon: imgPath + "iconNpc.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Quests",
         action: renderQuestFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
 
     // gathering
@@ -119,36 +126,42 @@ const navItems = [
         name: "Mining",
         action: renderMiningFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Lumberjack",
         action: renderLumberjackFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Herbalism",
         action: renderHerbalismFramework,
         icon: imgPath + "iconHerb.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Hunting",
         action: renderHuntingFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Fishing",
         action: renderFishingFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Scavenge",
         action: renderScavengeFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
 
     // crafting
@@ -162,36 +175,42 @@ const navItems = [
         name: "Smelting",
         action: renderSmeltingFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Woodwork",
         action: renderWoodworkingFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Alchemy",
         action: renderAlchemyFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Hideworking",
         action: renderHideworkingFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Sewing",
         action: renderSewingFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     },
     {
         type: "item",
         name: "Cooking",
         action: renderCookingFramework,
         icon: imgPath + "logo.svg",
+        active: false,
     }
 ];
 
@@ -230,7 +249,15 @@ export function renderLeftNav() {
 
             const leftNavButton = document.createElement("button");
             leftNavButton.textContent = item.name;
-            leftNavButton.className = "leftNavButton";
+            if (item.active) {
+
+                leftNavButton.className = "leftNavButton active";
+
+            } else {
+
+                leftNavButton.className = "leftNavButton";
+
+            }
 
             const icon = document.createElement("img");
             icon.src = item.icon;
@@ -239,9 +266,23 @@ export function renderLeftNav() {
             leftNavButton.addEventListener("click", function() {
 
 
+                // Alle anderen Buttons zurücksetzen
+                document.querySelectorAll(".leftNavButton").forEach(function(button) {
+                    button.className = "leftNavButton";
+                });
+
+                // Geklickten Button aktivieren
+                this.className = "leftNavButton active";
+
+                // Zugehörige Funktion ausführen
                 item.action();
 
             });
+
+            // Aktive Ansicht laden
+            if (item.active) {
+                item.action();
+            }
 
             navItemContainer.appendChild(icon);
             navItemContainer.appendChild(leftNavButton);

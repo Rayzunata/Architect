@@ -3,6 +3,8 @@ import { game } from "../../game/game.js";
 import { worldsRegistry } from "../../registries/worldsRegistry.js";
 import { regionsRegistry } from "../../registries/regionsRegistry.js";
 
+import { currentRegion } from "../../systems/currentRegion.js";
+
 import { createFramework } from "../buildFramework.js";
 
 export function renderRegionFramework() {
@@ -16,7 +18,7 @@ export function renderRegionFramework() {
 }
 
 
-export function renderRegionSelect() {
+function renderRegionSelect() {
 
     const world = worldsRegistry[game.world.current];
 
@@ -34,68 +36,108 @@ export function renderRegionSelect() {
         return;
     }
 
-    for (const regionID of world.regions) {
+    for (const [index,regionID] of world.regions.entries()) {
 
         const region = regionsRegistry[regionID];
 
         const regionItem = document.createElement("button");
-        regionItem.className = "button";
+        regionItem.className = index === 0 ? "regionSelectButton active" : "regionSelectButton";
+        //regionItem.className = "regionSelectButton";
         regionItem.innerText = region.name;
 
+        regionItem.addEventListener("click", function() {
+
+
+            selectContainer.querySelectorAll(".regionSelectButton").forEach(function(button) {
+                button.className = "regionSelectButton";
+            });
+
+            this.className = "regionSelectButton active";
+
+            renderRegionDetails(region);
+
+            });
+
         selectContainer.appendChild(regionItem);
+
+        if (index === 0) {
+            renderRegionDetails(region);
+        }
     }
 }
 
 
-//++++++++++++++++++++++++++++++++++++++ALT++++++++++++++++++++++++++++++++++
 
-export function renderRegionsOverview (){
+function renderRegionDetails (region){
 
-    const world = worldsRegistry[game.world.current];
+    const regionDetailsContainer = document.getElementById("regionDetailsContainer");
+    regionDetailsContainer.replaceChildren();
 
-    const mainContainer = document.getElementById("mainMiddle");
-    mainContainer.replaceChildren();
+    //############ AUFBAU ##################
 
-    const regionDiv = document.createElement("div");
-    regionDiv.className = "regionDiv";
-    regionDiv.id = "regionDiv";
+    const regionView = document.createElement("div");
+    regionView.className = "regionView";
 
-    for(const count in world.regions){
-
-        const regionID = world.regions[count];
-
-        const region = regionsRegistry[regionID];
+        //DEBUG
+        const viewText = document.createElement("div");
+        viewText.innerText = "regionView";
+        regionView.appendChild(viewText);
 
 
-            const regionCard = document.createElement("div");
-            regionCard.className = "regionCard";
-            regionCard.id = "regionCard";
-            
-            const regionHeader = document.createElement("h2");
-            regionHeader.innerText = region.name;
-            regionHeader.className = "regionHeader";
-            regionHeader.id = "regionHeader";
+    const regionEdit = document.createElement("div");
+    regionEdit.className = "regionEdit";
 
-            const regionDesc = document.createElement("p");
-            regionDesc.innerText = "~ " + region.description + " ~";
+        //DEBUG
+        const editText = document.createElement("div");
+        editText.innerText = "regionEdit";
+        regionEdit.appendChild(editText);
 
-            const travelBtn = document.createElement("button");
-            travelBtn.innerText = "Travel";
-            travelBtn.addEventListener("click", function () {
-                
-                //Funktion setCurrentRegion (noch nicht geschrieben)
-                                        
-            });
+    regionDetailsContainer.appendChild(regionView);
+    regionDetailsContainer.appendChild(regionEdit);
+    //##############################
 
-        
-        regionCard.appendChild(regionHeader);
-        regionCard.appendChild(regionDesc);
-        regionCard.appendChild(travelBtn);
 
-        regionDiv.appendChild(regionCard);
-        
-    }
+    const regionImg = document.createElement("img");
+    regionImg.className = "regionImg";
+    regionImg.innerText = region.img; //testweise
+    regionImg.src = region.img;
 
-    mainContainer.appendChild(regionDiv);
+    const regionDescription = document.createElement("div");
+    regionDescription.className = "regionDescription";
+    regionDescription.innerText = region.description;
+
+    const regionId = document.createElement("div");
+    regionId.className = "regionId";
+    regionId.innerText = region.id;
+
+    const regionBiome = document.createElement("div");
+    regionBiome.className = "regionBiome";
+    regionBiome.innerText = region.biome;
+
+    const regionClimate = document.createElement("div");
+    regionClimate.className = "regionClimate";
+    regionClimate.innerText = region.climate;
+
+    const regionCivilization = document.createElement("div");
+    regionCivilization.className = "regionCivilization";
+    regionCivilization.innerText = region.civilization;
+
+
+
+    //########### SCHALTFLAECHEN #########
+
+    const setRegionButton = document.createElement("button");
+    setRegionButton.className = "setRegionButton";
+    setRegionButton.innerText = "Set as current"
+
+    setRegionButton.addEventListener("click",function(){
+
+        currentRegion.set(region);
+
+    });
+
+    regionView.appendChild(setRegionButton);
+
+    
     
 }
