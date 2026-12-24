@@ -296,6 +296,17 @@
             font-size: small;
         }
 
+    .settlementDistricts{
+        
+    }
+        .settlementDistrictsLabel{
+            margin: 0px;
+            font-size: small;
+        }
+        .settlementDistrictsList{
+            margin: 0px;
+            font-size: small;
+        }
 
     .lineSepparation{
         border: 1px solid var(--accent-gold);

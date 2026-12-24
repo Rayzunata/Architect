@@ -15,6 +15,12 @@ const defaultCity = {
     quests: [
         "testquest",
     ],
+    districts: [
+        "districtDefault",
+    ],
+    locations: [
+        "locationMainforest"
+    ],
 };
 
 export function createSettlement(data = {}) {

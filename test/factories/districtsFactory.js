@@ -1,7 +1,7 @@
 const defaultDistrict = {
     id: "defaultDistrict",
     settlement: null, //?
-    name: "Defaultdiestrict",
+    name: "Defaultdistrict",
     description: "Der erste aller Distrikte",
     image: null,
     icon: "img/icons/iconTrade.svg",

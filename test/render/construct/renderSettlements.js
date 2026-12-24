@@ -3,6 +3,8 @@ import { game } from "../../game/game.js";
 //Registries
 import { regionsRegistry } from "../../registries/regionsRegistry.js";
 import { settlementsRegistry } from "../../registries/settlementsRegistry.js"
+import { locationsRegistry } from "../../registries/locationsRegistry.js";
+import { districtsRegistry } from "../../registries/districtsRegistry.js";
 import { npcsRegistry } from "../../registries/npcsRegistry.js";
 import { modifiersRegistry } from "../../registries/modifiersRegistry.js";
 //Systems
@@ -207,6 +209,28 @@ function renderSettlementDetails(settlement) {
                 settlement.modifiers,
                 "settlementModifiers",
                 modifiersRegistry
+            )
+        );
+
+    settlementView.appendChild(createSeparationLine());
+
+    settlementView.appendChild(
+            createArrayDetail(
+                "Locations:",
+                settlement.locations,
+                "settlementLocations",
+                locationsRegistry
+            )
+        );
+
+    settlementView.appendChild(createSeparationLine());
+
+    settlementView.appendChild(
+            createArrayDetail(
+                "Districts:",
+                settlement.districts,
+                "settlementDistricts",
+                districtsRegistry
             )
         );
 
