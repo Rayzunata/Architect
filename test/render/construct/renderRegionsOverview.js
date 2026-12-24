@@ -2,9 +2,13 @@
 import { game } from "../../game/game.js";
 import { worldsRegistry } from "../../registries/worldsRegistry.js";
 import { regionsRegistry } from "../../registries/regionsRegistry.js";
+import { settlementsRegistry } from "../../registries/settlementsRegistry.js";
+import { locationsRegistry } from "../../registries/locationsRegistry.js";
+import { npcsRegistry } from "../../registries/npcsRegistry.js";
 import { biomeRegistry } from "../../registries/biomeRegistry.js";
 import { climateRegistry } from "../../registries/climateRegistry.js";
-import { civilizationRegistry } from "../../registries/civilizationRegistry.js"
+import { modifiersRegistry } from "../../registries/modifiersRegistry.js";
+import { civilizationRegistry } from "../../registries/civilizationRegistry.js";
 
 import { currentRegion } from "../../systems/currentRegion.js";
 
@@ -45,7 +49,6 @@ function renderRegionSelect() {
 
         const regionItem = document.createElement("button");
         regionItem.className = index === 0 ? "regionSelectButton active" : "regionSelectButton";
-        //regionItem.className = "regionSelectButton";
         regionItem.innerText = region.name;
 
         regionItem.addEventListener("click", function() {
@@ -70,8 +73,93 @@ function renderRegionSelect() {
 }
 
 
+function createDetailRow(label, value, className) {
+
+    const container = document.createElement("div");
+    container.className = className;
+
+    const labelElement = document.createElement("p");
+    labelElement.className = `${className}Label`;
+    labelElement.textContent = label;
+
+    const valueElement = document.createElement("p");
+    valueElement.className = `${className}Text`;
+    valueElement.textContent = value;
+
+    container.appendChild(labelElement);
+    container.appendChild(valueElement);
+
+    return container;
+}
+
+function createArrayDetail(label, array, className,registry) {
+
+    const container = document.createElement("div");
+    container.className = className;
+
+    const labelElement = document.createElement("p");
+    labelElement.className = `${className}Label`;
+    labelElement.textContent = label;
+
+    const listElement = document.createElement("ul");
+    listElement.className = `${className}List`;
+
+    array.forEach(function(item) {
+
+        const listItem = document.createElement("li");
+        listItem.textContent = registry[item]?.name || item;
+
+        listElement.appendChild(listItem);
+
+        if(registry === npcsRegistry){
+
+            //const titleItem = document.createElement("p");
+            listItem.textContent +=  " ~ " + (registry[item]?.title || "No Title");
+            listElement.appendChild(listItem);
+        }
+
+    });
+
+    container.appendChild(labelElement);
+    container.appendChild(listElement);
+
+    return container;
+}
+
+function createSeparationLine() {
+
+    const lineSepparation = document.createElement("hr");
+    lineSepparation.className = "lineSepparation";
+
+    return lineSepparation;
+}
+
+
 
 function renderRegionDetails (region){
+
+    const regionDetails = [
+        {
+            label: "Descr.:",
+            value: region.description,
+            className: "regionDescription"
+        },
+        {
+            label: "Biome:",
+            value: biomeRegistry[region.biome].name,
+            className: "regionBiome"
+        },
+        {
+            label: "Klima:",
+            value: climateRegistry[region.climate].name,
+            className: "regionClimate"
+        },
+        {
+            label: "Civ:",
+            value: civilizationRegistry[region.civilization].name,
+            className: "regionCivilization"
+        }
+    ];
 
     const regionDetailsContainer = document.getElementById("regionDetailsContainer");
     regionDetailsContainer.replaceChildren();
@@ -80,12 +168,6 @@ function renderRegionDetails (region){
 
     const regionView = document.createElement("div");
     regionView.className = "regionView";
-
-        //DEBUG
-        const viewText = document.createElement("div");
-        viewText.innerText = "regionView";
-        regionView.appendChild(viewText);
-
 
     const regionEdit = document.createElement("div");
     regionEdit.className = "regionEdit";
@@ -99,81 +181,59 @@ function renderRegionDetails (region){
     regionDetailsContainer.appendChild(regionEdit);
     //##############################
 
+    regionDetails.forEach(function(detail) {
+        regionView.appendChild(
+            createDetailRow(
+                detail.label,
+                detail.value,
+                detail.className
+            )
+        );
+    });
 
-    // IMAGE
-    // const regionImg = document.createElement("img");
-    // regionImg.className = "regionImg";
-    // regionImg.innerText = region.img;
-    // regionImg.src = region.img;
+    regionView.appendChild(
+        createArrayDetail(
+            "Modifiers:",
+            region.modifiers,
+            "regionModifiers",
+            modifiersRegistry
+        )
+    );
 
-
-    const regionDescription = document.createElement("div");
-    regionDescription.className = "regionDescription";
-
-        const regionDescriptionLable = document.createElement("p");
-        regionDescriptionLable.className = "regionDescriptionLable";
-        regionDescriptionLable.innerText = "Descr.: ";
-
-        const regionDescriptionText = document.createElement("p");
-        regionDescriptionText.className = "regionDescriptionText";
-        regionDescriptionText.innerText = region.description;
-
-        regionDescription.appendChild(regionDescriptionLable);
-        regionDescription.appendChild(regionDescriptionText);
-        regionView.appendChild(regionDescription);
+    regionView.appendChild(createSeparationLine());
 
 
-    const regionBiome = document.createElement("div");
-    regionBiome.className = "regionBiome";
+    regionView.appendChild(
+        createArrayDetail(
+            "Settlements:",
+            //settlementsRegistry[region.settlements].name,
+             region.settlements, 
+            "regionSettlements",
+            settlementsRegistry
+        )
+    );
+
+    regionView.appendChild(
+        createArrayDetail(
+            "Locations:",
+            region.locations,
+            "regionLocations",
+            locationsRegistry
+        )
+    );
+
+    regionView.appendChild(
+        createArrayDetail(
+            "NPCs:",
+            region.npcs,
+            "regionNpcs",
+            npcsRegistry
+        )
+    );
+
+
+    regionView.appendChild(createSeparationLine());
     
-        const regionBiomeLable = document.createElement("p");
-        regionBiomeLable.className = "regionBiomeLable";
-        regionBiomeLable.innerText = "Biome: ";
-
-        const regionBiomeText = document.createElement("p");
-        regionBiomeText.className = "regionBiomeText";
-        regionBiomeText.innerText = biomeRegistry[region.biome].name;
-
-        regionBiome.appendChild(regionBiomeLable);
-        regionBiome.appendChild(regionBiomeText);
-        regionView.appendChild(regionBiome);
-
-    const regionClimate = document.createElement("div");
-    regionClimate.className = "regionClimate";
-
-        const regionClimateLable = document.createElement("p");
-        regionClimateLable.className = "regionClimateLable";
-        regionClimateLable.innerText = "Klima: ";
-
-        const regionClimateText = document.createElement("p");
-        regionClimateText.className = "regionClimateText";
-        regionClimateText.innerText = climateRegistry[region.climate].name;
-
-        regionClimate.appendChild(regionClimateLable);
-        regionClimate.appendChild(regionClimateText);
-        regionView.appendChild(regionClimate);
-    
-
-    const regionCivilization = document.createElement("div");
-    regionCivilization.className = "regionCivilization";
-
-        const regionCivilizationLable = document.createElement("p");
-        regionCivilizationLable.className = "regionCivilizationLable";
-        regionCivilizationLable.innerText = "Civ: ";
-
-        const regionCivilizationText = document.createElement("p");
-        regionCivilizationText.className = "regionCivilizationText";
-        regionCivilizationText.innerText = civilizationRegistry[region.civilization].name;
-
-        regionCivilization.appendChild(regionCivilizationLable);
-        regionCivilization.appendChild(regionCivilizationText);
-        regionView.appendChild(regionCivilization);
-
-    const lineSepparation = document.createElement("hr");
-    lineSepparation.className = "lineSepparation";
-    regionView.appendChild(lineSepparation);
-
-
 
     //########### SCHALTFLAECHEN #########
 

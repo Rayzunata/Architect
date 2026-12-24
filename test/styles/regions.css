@@ -98,6 +98,7 @@
         border-radius: 5px;
 
         background: var(--surface-darker);
+        overflow-y: auto;
 
         /* debug */
         /* border: 2px solid fuchsia; */
@@ -151,7 +152,7 @@
         /* border: 2px solid fuchsia; */
 
     }
-        .regionDescriptionLable{
+        .regionDescriptionLabel{
             margin: 0px;
             font-size: small;
 
@@ -168,7 +169,7 @@
         /* border: 2px solid fuchsia; */
 
     }
-        .regionBiomeLable{
+        .regionBiomeLabel{
             margin: 0px;
             font-size: small;
         }
@@ -184,7 +185,7 @@
         /* border: 2px solid fuchsia; */
 
     }
-        .regionClimateLable{
+        .regionClimateLabel{
             margin: 0px;
             font-size: small;
 
@@ -200,7 +201,7 @@
         /* border: 2px solid fuchsia; */
 
     }
-        .regionCivilizationLable{
+        .regionCivilizationLabel{
             margin: 0px;
             font-size: small;
 
@@ -211,7 +212,76 @@
             font-style: italic;
         }
 
+.regionSettlements{
+    
+}
+    .regionSettlementsLabel{
+        margin: 0px;
+        font-size: small;
+
+    }
+    .regionSettlementsList{
+        margin: 0px;
+        font-size: small;
+    }
+    
+
+.regionNpcs{
+    
+}
+    .regionNpcsLabel{
+        margin: 0px;
+        font-size: small;
+    }
+    .regionNpcsList{
+        margin: 0px;
+        font-size: small;
+    }
+
+.regionModifiers{
+    
+}
+    .regionModifiersLabel{
+        margin: 0px;
+        font-size: small;
+    }
+    .regionModifiersList{
+        margin: 0px;
+        font-size: small;
+    }
+
+    .regionLocations{
+        
+    }
+        .regionLocationsLabel{
+            margin: 0px;
+            font-size: small;
+        }
+        .regionLocationsList{
+            margin: 0px;
+            font-size: small;
+        }
+
+
     .lineSepparation{
         border: 1px solid var(--accent-gold);
         width: 80%;
     }
+
+    /* .lineSepparation {
+        border: none;
+        width: 80%;
+        height: 2px;
+        margin: 20px auto;
+
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--accent-gold),
+            #fff1b0,
+            var(--accent-gold),
+            transparent
+        );
+
+        box-shadow: 0 0 6px rgba(212, 175, 55, 0.35);
+    } */

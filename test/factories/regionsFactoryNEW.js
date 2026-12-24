@@ -1,48 +1,100 @@
-// =========================
-// TODO - START
-// =========================
-
-// =========================
-// TODO - END
-// =========================
-
 
 
 const defaults = {
-    id: "regionDefault",
+    // Identity
+    id: "defaultRegion",
     name: "Defaultregion",
     img: "/img/missing_artwork.png",
     icon: "./img/icons/iconRegion.svg",
-    unlockLevel: 1,
     description: "Der Ursprung aller Regionen",
+
+    // Environment
     biome: "biomDefault",
     climate: "climateCold",
-    civilization: "default",
+    terrain: "terrainDefault",
+
+    // Progression ??
+    unlockLevel: 1, 
+    explorationLevel: 0,
+
+    // Economy
     wealth: null,
-    modifiers: [],
+    resources: [],
+
+    // Gameplay bonuses -> besser in modifiers übernehmen
+    bonuses: {
+        gathering: {
+            efficiency: 1.0,
+            yield: 1.0,
+            speed: 1.0
+        },
+        crafting: {
+            efficiency: 1.0,
+            quality: 1.0,
+            speed: 1.0
+        },
+        combat: {
+            damage: 1.0,
+            defense: 1.0,
+            experience: 1.0
+        }
+    },
+
+    // Combat
+    dangerLevel: 0,
+    enemies: [],
+
+    // Civilization
+    civilization: "default",
     settlements: ["defaultCity"],
-    locations: ["locationDefaultLocation"],
     npcs: [],
+
+    // World state -> besser in game übernehmen
+    stability: 100,
+    corruption: 0,
+    prosperity: 0,
+
+    // Modifiers and events
+    modifiers: [],
+    eventPool: [],
+
+    // Locations
+    locations: ["locationDefaultLocation"]
 };
 
 export function createRegion(data = {}) {
     return {
         ...defaults,
         ...data,
-        modifiers: [
-            ...defaults.modifiers,
-            ...(data.modifiers ?? [])
-        ],
-        npcs: [
-            ...defaults.npcs,
-            ...(data.npcs ?? [])
-        ]
+
+        bonuses: {
+            gathering: {
+                ...defaults.bonuses.gathering,
+                ...data.bonuses?.gathering
+            },
+            crafting: {
+                ...defaults.bonuses.crafting,
+                ...data.bonuses?.crafting
+            },
+            combat: {
+                ...defaults.bonuses.combat,
+                ...data.bonuses?.combat
+            }
+        },
+
+        modifiers: [...(data.modifiers ?? [])],
+        resources: [...(data.resources ?? [])],
+        enemies: [...(data.enemies ?? [])],
+        settlements: [...(data.settlements ?? defaults.settlements)],
+        locations: [...(data.locations ?? defaults.locations)],
+        npcs: [...(data.npcs ?? [])],
+        eventPool: [...(data.eventPool ?? [])]
     };
 }
 
 export function createMountainRegion(data = {}) {
     return createRegion({
-        id: "regionDefaultMountain",
+        id: "defaultMountain",
         biome: "biomMountain",
         climate: "climateCold",
         ...data
@@ -51,12 +103,11 @@ export function createMountainRegion(data = {}) {
 
 export function createDesertRegion(data = {}) {
     return createRegion({
-        id: "regionDefaultDesert",
+        id: "defaultDesert",
         biome: "biomDesert",
         climate: "climateHot",
         wealth: "low",
         ...data
     });
 }
-
 
