@@ -1,5 +1,6 @@
 
 import { game } from "../../game/game.js";
+//Registries
 import { worldsRegistry } from "../../registries/worldsRegistry.js";
 import { regionsRegistry } from "../../registries/regionsRegistry.js";
 import { settlementsRegistry } from "../../registries/settlementsRegistry.js";
@@ -9,9 +10,8 @@ import { biomeRegistry } from "../../registries/biomeRegistry.js";
 import { climateRegistry } from "../../registries/climateRegistry.js";
 import { modifiersRegistry } from "../../registries/modifiersRegistry.js";
 import { civilizationRegistry } from "../../registries/civilizationRegistry.js";
-
+//Systems
 import { currentRegion } from "../../systems/currentRegion.js";
-
 import { createFramework } from "../buildFramework.js";
 
 export function renderRegionFramework() {
@@ -24,7 +24,7 @@ export function renderRegionFramework() {
     });
 }
 
-
+//################# Anzeige Auswahl der Regionen ####################
 function renderRegionSelect() {
 
     const world = worldsRegistry[game.world.current];
@@ -72,7 +72,7 @@ function renderRegionSelect() {
     }
 }
 
-
+//################# Anzeige der Regionendetails ####################
 function createDetailRow(label, value, className) {
 
     const container = document.createElement("div");
@@ -92,6 +92,7 @@ function createDetailRow(label, value, className) {
     return container;
 }
 
+//################## Anzeige der Arraydetails ####################
 function createArrayDetail(label, array, className,registry) {
 
     const container = document.createElement("div");
@@ -126,6 +127,7 @@ function createArrayDetail(label, array, className,registry) {
     return container;
 }
 
+//################## Anzeige der Trennlinie ####################
 function createSeparationLine() {
 
     const lineSepparation = document.createElement("hr");
@@ -135,27 +137,27 @@ function createSeparationLine() {
 }
 
 
-
+//################## Anzeige der Region ####################
 function renderRegionDetails (region){
 
     const regionDetails = [
         {
-            label: "Descr.:",
+            label: "Descr.: ",
             value: region.description,
             className: "regionDescription"
         },
         {
-            label: "Biome:",
+            label: "Biome: ",
             value: biomeRegistry[region.biome].name,
             className: "regionBiome"
         },
         {
-            label: "Klima:",
+            label: "Klima: ",
             value: climateRegistry[region.climate].name,
             className: "regionClimate"
         },
         {
-            label: "Civ:",
+            label: "Civ: ",
             value: civilizationRegistry[region.civilization].name,
             className: "regionCivilization"
         }
@@ -202,16 +204,16 @@ function renderRegionDetails (region){
 
     regionView.appendChild(createSeparationLine());
 
-
     regionView.appendChild(
         createArrayDetail(
             "Settlements:",
-            //settlementsRegistry[region.settlements].name,
              region.settlements, 
             "regionSettlements",
             settlementsRegistry
         )
     );
+
+    regionView.appendChild(createSeparationLine());
 
     regionView.appendChild(
         createArrayDetail(
@@ -222,6 +224,8 @@ function renderRegionDetails (region){
         )
     );
 
+    regionView.appendChild(createSeparationLine());
+
     regionView.appendChild(
         createArrayDetail(
             "NPCs:",
@@ -230,7 +234,6 @@ function renderRegionDetails (region){
             npcsRegistry
         )
     );
-
 
     regionView.appendChild(createSeparationLine());
     
@@ -249,6 +252,4 @@ function renderRegionDetails (region){
 
     regionView.appendChild(setRegionButton);
 
-    
-    
 }

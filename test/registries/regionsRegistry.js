@@ -1,4 +1,3 @@
-//REGION BESCHREIBT NUR DIE UMWELT ALSO DAS "WIE IST ES DORT WELCHE LOCATIONS GIBT ES"
 
 import { createDesertRegion } from "../factories/regionsFactoryNEW.js"
 import { createMountainRegion } from "../factories/regionsFactoryNEW.js"

@@ -1,14 +1,14 @@
 
 .settlementContainer {
     display: grid;
-    grid-template-columns: 20% 80%;
+    grid-template-columns: 15% 85%;
     grid-template-rows: auto 1fr;
     height: 80vh;
     gap: 5px;
     margin: 5px;
 
     /* debug */
-    border: 2px solid fuchsia;
+    /* border: 2px solid fuchsia; */
 }
 
 .settlementTopContainer {
@@ -16,8 +16,13 @@
     min-height: 50px;
     margin: 5px;
 
+    background: var(--surface-darker);
+
+    border: 2px solid var(--accent-gold);
+    border-radius: 5px;
+
     /* debug */
-    border: 2px solid fuchsia;
+    /* border: 2px solid fuchsia; */
 }
 
 .settlementSelectContainer {
@@ -28,15 +33,271 @@
     flex-wrap: nowrap;
     margin: 5px;
 
+    background: var(--surface-darker);
+
+    border: 2px solid var(--accent-gold);
+    border-radius: 5px
+
     /* debug */
-    border: 2px solid fuchsia;
+    /* border: 2px solid fuchsia; */
 }
+
+.settlementSelectButton{
+            background: var(--bg-panel);
+            color: var(--text-secondary);
+            border: 1px solid var(--surface-sandstone);
+            margin: 5px;
+            font-size: small;
+            text-align: left;
+            /* width: 80%;
+            height: 80%; */
+            
+        }
+        .settlementSelectButton:hover{
+            border: 1px solid var(--border-gold);
+            border-left: 3px solid var(--border-gold);
+            padding-left: 2px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }
+        .settlementSelectButton.active{
+            border: 1px solid var(--active-border);
+            border-left: 3px solid var(--active-border);
+            padding-left: 2px;
+            color: var(--active-text);
+            background-color: var(--active-bg);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }
 
 .settlementDetailsContainer {
     grid-column: 2;
     min-height: 50px;
     margin: 5px;
 
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 5px;
+
+    border: 2px solid var(--accent-gold);
+    border-radius: 5px;
+
     /* debug */
-    border: 2px solid fuchsia;
+    /* border: 2px solid fuchsia; */
+
 }
+    .settlementView{
+        margin: 5px;
+        display: flex;
+        flex-direction: column;
+        border-radius: 5px;
+
+        background: var(--surface-darker);
+        overflow-y: auto;
+
+        /* debug */
+        /* border: 2px solid fuchsia; */
+        
+    }
+    .setSettlementButton{
+        background-color: var(--success-bg);
+        color: var(--success-text);
+        border: 1px solid var(--success-border);
+        margin: 5px;
+        font-size: small;
+        text-align: left;
+    }
+    .setSettlementButton:hover{
+            border: 1px solid var(--success-border);
+            border-left: 3px solid var(--success-border);
+            padding-left: 2px;
+            color: var(--success-text);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }
+    .settlementEdit{
+        margin: 5px;
+
+        background: var(--surface-darker);
+        border-radius: 5px;
+
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+    .settlementNameContainer{
+        /* debug */
+        border: 2px solid fuchsia;
+
+    }
+    .settlementId{
+        /* debug */
+        border: 2px solid fuchsia;
+
+    }
+    .settlementImg{
+        /* debug */
+        border: 2px solid fuchsia;
+
+    }
+    .settlementDescription{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .settlementDescriptionLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .settlementDescriptionText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .settlementBiome{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .settlementBiomeLabel{
+            margin: 0px;
+            font-size: small;
+        }
+        .settlementBiomeText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .settlementClimate{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .settlementClimateLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .settlementClimateText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+    .settlementCivilization{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .settlementCivilizationLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .settlementCivilizationText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .settlementWealth{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .settlementWealthLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .settlementWealthText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .settlementType{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .settlementTypeLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .settlementTypeText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+        
+    .settlementFaction{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .settlementFactionLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .settlementFactionText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+.settlementNpcs{
+    
+}
+    .settlementNpcsLabel{
+        margin: 0px;
+        font-size: small;
+    }
+    .settlementNpcsList{
+        margin: 0px;
+        font-size: small;
+    }
+
+.settlementModifiers{
+}
+    .settlementModifiersLabel{
+        margin: 0px;
+        font-size: small;
+    }
+    .settlementModifiersList{
+        margin: 0px;
+        font-size: small;
+    }
+
+    .settlementLocations{
+        
+    }
+        .settlementLocationsLabel{
+            margin: 0px;
+            font-size: small;
+        }
+        .settlementLocationsList{
+            margin: 0px;
+            font-size: small;
+        }
+
+
+    .lineSepparation{
+        border: 1px solid var(--accent-gold);
+        width: 80%;
+    }
