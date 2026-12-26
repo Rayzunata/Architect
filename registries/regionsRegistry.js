@@ -6,7 +6,7 @@ import { createRegion } from "../factories/regionsFactoryNEW.js"
 export const regionsRegistry = {
     defaultRegion : createRegion({
         id: "defaultRegion", 
-        settlements:["defaultCity2"],
+        settlements:["defaultCity"],
     }),
 
     defaultMountain : createMountainRegion({
@@ -81,15 +81,12 @@ export const regionsRegistry = {
         settlements: [
             "settlementTigris",
             "defaultCity",
-            "defaultCity2",
             "mainCity",
 
         ],
         locations: [
             "locationMainforest",
             "locationDefaultLocation",
-            "locationSmith",
-            "locationGeneralstore",
         ],
         npcs: [
             "npcMayor",

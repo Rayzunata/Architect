@@ -7,6 +7,7 @@ export const currentSettlement = {
     set(settlement) {
 
         game.settlement.current = settlement.id;
+        game.district.current = "";
 
         renderHead();
 

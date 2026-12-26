@@ -28,6 +28,9 @@
 @import "/Architect/styles/people/npcs.css";
 @import "/Architect/styles/people/quest.css";
 
+/* ################################################ HEAD #########################################################*/
+@import "/Architect/styles/head.css";
+
 /* ################################################ LEFT NAV #########################################################*/
 @import "/Architect/styles/leftNav.css";
 
@@ -100,6 +103,7 @@
     --active-text: #F2E9D5;
 
     --debug-text: fuchsia;
+    --debug-text2: #01f701;
 }
 
 * {
@@ -134,19 +138,7 @@ html, body {
         background: var(--bg-main);
 }
 
-.mainHead {
-    grid-area: head;
-    background: var(--bg-navigation);
 
-    border-radius: 10px;
-     border: 2px solid var(--accent-gold);
-
-    display: flex;
-    gap: 5px;
-
-    /* debug */
-    color: var(--debug-text);
-}
 .mainLeft {
     grid-area: left;
     background: var(--bg-navigation);

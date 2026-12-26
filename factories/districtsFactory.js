@@ -1,6 +1,5 @@
 const defaultDistrict = {
     id: "defaultDistrict",
-    settlement: null, //?
     name: "Defaultdistrict",
     description: "Der erste aller Distrikte",
     image: null,
@@ -14,9 +13,9 @@ const defaultDistrict = {
      events: [
 
     ],
-    locations: [
-        "locationDefaultLocation",
-    ]
+    // locations: [
+    //     "locationDefaultLocation",
+    // ]
 };
 
 export function createDistrict(data={}){

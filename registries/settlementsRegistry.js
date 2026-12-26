@@ -2,9 +2,8 @@
 import { createSettlement } from "../factories/settlementsFactoryNEW.js"
 
 export const settlementsRegistry = {
-    defaultCity2:createSettlement({name:"def2"}),
     defaultCity: createSettlement({
-        id: "defaultcity",
+        id: "defaultCity",
         name: "Defaultcity",
         description: "Die stadt des Architekten um die Welt zu testen",
         type: "",
@@ -96,8 +95,8 @@ export const settlementsRegistry = {
             "districtTigrisHousingPoorclass",
          ],
          buildings:[
-            "forge",
-            "sawmill",
+            "buildingForge",
+            "buildingSawmill",
         ],
         locations: [
                 

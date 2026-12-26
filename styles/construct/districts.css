@@ -41,6 +41,37 @@
     /* border: 2px solid fuchsia; */
 }
 
+.districtSelectButton{
+            background: var(--bg-panel);
+            color: var(--text-secondary);
+            border: 1px solid var(--surface-sandstone);
+            margin: 5px;
+            font-size: small;
+            text-align: left;
+            /* width: 80%;
+            height: 80%; */
+            
+        }
+        .districtSelectButton:hover{
+            border: 1px solid var(--border-gold);
+            border-left: 3px solid var(--border-gold);
+            padding-left: 2px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }
+        .districtSelectButton.active{
+            border: 1px solid var(--active-border);
+            border-left: 3px solid var(--active-border);
+            padding-left: 2px;
+            color: var(--active-text);
+            background-color: var(--active-bg);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }
+
 .districtDetailsContainer {
     grid-column: 2;
     min-height: 50px;
@@ -56,3 +87,228 @@
     /* debug */
     /* border: 2px solid fuchsia; */
 }
+
+    .districtView{
+        margin: 5px;
+        display: flex;
+        flex-direction: column;
+        border-radius: 5px;
+
+        background: var(--surface-darker);
+        overflow-y: auto;
+
+        /* debug */
+        /* border: 2px solid fuchsia; */
+        
+    }
+    .setDistrictButton{
+        background-color: var(--success-bg);
+        color: var(--success-text);
+        border: 1px solid var(--success-border);
+        margin: 5px;
+        font-size: small;
+        text-align: left;
+    }
+    .setDistrictButton:hover{
+            border: 1px solid var(--success-border);
+            border-left: 3px solid var(--success-border);
+            padding-left: 2px;
+            color: var(--success-text);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }
+    .districtEdit{
+        margin: 5px;
+
+        background: var(--surface-darker);
+        border-radius: 5px;
+
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+
+    .districtNameContainer{
+        /* debug */
+        border: 2px solid fuchsia;
+
+    }
+    .districtId{
+        /* debug */
+        border: 2px solid fuchsia;
+
+    }
+    .districtImg{
+        /* debug */
+        border: 2px solid fuchsia;
+
+    }
+    .districtDescription{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .districtDescriptionLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .districtDescriptionText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .districtBiome{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .districtBiomeLabel{
+            margin: 0px;
+            font-size: small;
+        }
+        .districtBiomeText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .districtClimate{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .districtClimateLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .districtClimateText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+    .districtCivilization{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .districtCivilizationLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .districtCivilizationText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .districtWealth{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .districtWealthLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .districtWealthText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+    .districtType{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .districtTypeLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .districtTypeText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+        
+    .districtFaction{
+        display: flex;
+        /* debug */
+        /* border: 2px solid fuchsia; */
+
+    }
+        .districtFactionLabel{
+            margin: 0px;
+            font-size: small;
+
+        }
+        .districtFactionText{
+            margin: 0px;
+            font-size: small;
+            font-style: italic;
+        }
+
+.districtNpcs{
+    
+}
+    .districtNpcsLabel{
+        margin: 0px;
+        font-size: small;
+    }
+    .districtNpcsList{
+        margin: 0px;
+        font-size: small;
+    }
+
+.districtModifiers{
+}
+    .districtModifiersLabel{
+        margin: 0px;
+        font-size: small;
+    }
+    .districtModifiersList{
+        margin: 0px;
+        font-size: small;
+    }
+
+    .districtLocations{
+        
+    }
+        .districtLocationsLabel{
+            margin: 0px;
+            font-size: small;
+        }
+        .districtLocationsList{
+            margin: 0px;
+            font-size: small;
+        }
+
+    .districtDistricts{
+        
+    }
+        .districtDistrictsLabel{
+            margin: 0px;
+            font-size: small;
+        }
+        .districtDistrictsList{
+            margin: 0px;
+            font-size: small;
+        }
+
+    .lineSepparation{
+        border: 1px solid var(--accent-gold);
+        width: 80%;
+    }

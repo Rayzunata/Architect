@@ -1,17 +1,4 @@
 
-// game
-// │
-// ├── player
-// ├── inventory
-// ├── economy
-// ├── crafting
-// ├── combat
-// ├── world
-// ├── automation
-// ├── statistics
-// ├── ui
-// └── settings
-
 //--------------------------------------------------------
 //
 //                      Beschreibung
@@ -27,7 +14,6 @@ export function createGame(){
     const game = {
 
     version: "0.1.0",
-    state: "playing", // playing, paused, menu
 
     time: {
         totalTicks: 0,
@@ -47,10 +33,13 @@ export function createGame(){
         current: "regionRashar",
     },
     settlement: {
-        current: "Keine Stadt gewählt",
+        current: "settlementTigris",
+    },
+    district: {
+        current: "",
     },
     location: {
-        current: null,
+        current: "",
     },
 
     crafting: {

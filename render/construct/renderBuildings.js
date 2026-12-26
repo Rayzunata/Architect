@@ -40,6 +40,7 @@ export function renderBuildingsSelect() {
 
         const building = buildingRegistry[buildingID];
 
+
         const buildingItem = document.createElement("button");
         buildingItem.className = "button";
         buildingItem.innerText = building.name;

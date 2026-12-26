@@ -48,7 +48,8 @@ function renderRegionSelect() {
         const region = regionsRegistry[regionID];
 
         const regionItem = document.createElement("button");
-        regionItem.className = index === 0 ? "regionSelectButton active" : "regionSelectButton";
+        regionItem.className = game.region.current === regionID ? "regionSelectButton active" : "regionSelectButton";
+
         regionItem.innerText = region.name;
 
         regionItem.addEventListener("click", function() {
@@ -61,6 +62,9 @@ function renderRegionSelect() {
             this.className = "regionSelectButton active";
 
             renderRegionDetails(region);
+
+            //Bei klick auf eine Region wird sie als aktuelle gesetzt
+            currentRegion.set(region);
 
             });
 
@@ -240,16 +244,5 @@ function renderRegionDetails (region){
 
     //########### SCHALTFLAECHEN #########
 
-    const setRegionButton = document.createElement("button");
-    setRegionButton.className = "setRegionButton";
-    setRegionButton.innerText = "Set as current"
-
-    setRegionButton.addEventListener("click",function(){
-
-        currentRegion.set(region);
-
-    });
-
-    regionView.appendChild(setRegionButton);
 
 }

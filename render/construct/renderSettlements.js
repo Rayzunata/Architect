@@ -45,7 +45,7 @@ export function renderSettlementSelect() {
             const settlement = settlementsRegistry[settlementID];
     
             const settlementItem = document.createElement("button");
-            settlementItem.className = index === 0 ? "settlementSelectButton active" : "settlementSelectButton";
+            settlementItem.className = game.settlement.current === settlementID ? "settlementSelectButton active" : "settlementSelectButton";
             settlementItem.innerText = settlement.name;
     
             settlementItem.addEventListener("click", function() {
@@ -58,6 +58,9 @@ export function renderSettlementSelect() {
                 this.className = "settlementSelectButton active";
     
                 renderSettlementDetails(settlement);
+
+                //Bei klick auf ein Settlement wird es als aktuelles gesetzt
+                currentSettlement.set(settlement);
     
                 });
     
@@ -66,6 +69,7 @@ export function renderSettlementSelect() {
             if (index === 0) {
                 renderSettlementDetails(settlement);
             }
+            
         }
 }
 
@@ -238,15 +242,5 @@ function renderSettlementDetails(settlement) {
 
     //########### SCHALTFLAECHEN #########
     
-        const setSettlementButton = document.createElement("button");
-        setSettlementButton.className = "setSettlementButton";
-        setSettlementButton.innerText = "Set as current"
-    
-        setSettlementButton.addEventListener("click",function(){
-    
-            currentSettlement.set(settlement);
-    
-        });
-    
-        settlementView.appendChild(setSettlementButton);
+        
 }

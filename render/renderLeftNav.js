@@ -81,19 +81,19 @@ const navItems = [
     },
     {
         type: "item",
-        name: "Locations",
-        action: renderLocationsFramework,
-        icon: imgPath + "iconLocation.svg",
-        active: false,
-    },
-    {
-        type: "item",
         name: "Buildings",
         action: renderBuildingsFramework,
         icon: imgPath + "iconBuildings.svg",
         active: false,
     },
-
+    {
+        type: "item",
+        name: "Locations",
+        action: renderLocationsFramework,
+        icon: imgPath + "iconLocation.svg",
+        active: false,
+    },
+    
     // people
     {
         type: "header",

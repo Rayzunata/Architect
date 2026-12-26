@@ -7,9 +7,6 @@ const defaultCity = {
     img: "TESTIMG.png",
     wealth: 1,
     faction: "architekt",
-    buildings: [
-        "default",
-    ],
     npcs: ["npcDefaultNpc"],
     modifiers: ["cold"],
     quests: [
@@ -17,6 +14,9 @@ const defaultCity = {
     ],
     districts: [
         "districtDefault",
+    ],
+    buildings: [
+        "buildingSmith"
     ],
     locations: [
         "locationMainforest"
@@ -26,6 +26,14 @@ const defaultCity = {
 export function createSettlement(data = {}) {
     return {
         ...defaultCity,
-        ...data
+        ...data,
+
+        // Arrays
+        buildings: data.buildings ?? defaultCity.buildings,
+        npcs: data.npcs ?? defaultCity.npcs,
+        modifiers: data.modifiers ?? defaultCity.modifiers,
+        quests: data.quests ?? defaultCity.quests,
+        districts: data.districts ?? defaultCity.districts,
+        locations: data.locations ?? defaultCity.locations
     };
 }
