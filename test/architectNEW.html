@@ -1,247 +1,43 @@
 
-
 <!DOCTYPE html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Architect</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Architect</title>
 
-    <link rel="stylesheet" href="styles/leftNav.css">
+        <link rel="stylesheet" href="styles/main.css">
 
-
-    <link rel="stylesheet" href="styles/hero.css">
-
-
-    <link rel="stylesheet" href="styles/regions.css">
-    <link rel="stylesheet" href="styles/settlements.css">
-    <link rel="stylesheet" href="styles/districts.css">
-    <link rel="stylesheet" href="styles/locations.css">
-    <link rel="stylesheet" href="styles/buildings.css">
-
-
-    <link rel="stylesheet" href="styles/npcs.css">
-    <link rel="stylesheet" href="styles/quest.css">
-
-
-    <link rel="stylesheet" href="styles/fishing.css">
-    <link rel="stylesheet" href="styles/herbalism.css">
-    <link rel="stylesheet" href="styles/scavenge.css">
-    <link rel="stylesheet" href="styles/lumberjack.css">
-    <link rel="stylesheet" href="styles/mining.css">
-    <link rel="stylesheet" href="styles/hunting.css">
-
-
-    <link rel="stylesheet" href="styles/alchemy.css">
-    <link rel="stylesheet" href="styles/cooking.css">
-    <link rel="stylesheet" href="styles/hideworking.css">
-    <link rel="stylesheet" href="styles/sewing.css">
-    <link rel="stylesheet" href="styles/smelting.css">
-    <link rel="stylesheet" href="styles/woodworking.css">
-
-
-    <style>
-        :root {
-            /* Backgrounds */
-            --bg-main: #29251F;
-            --bg-navigation: #40382D;
-            --bg-panel: #574936;
-
-            /* Surfaces */
-            --surface-darker: #373027;
-            --surface-wood: #855E45;
-            --surface-sandstone: #cbb991;
-            --surface-pergament: #e8d8b5;
-            --surface-ivory: #f2e9d5;
-
-            /* Entity Colors */
-            --entity-settlement: #527A86;
-            --entity-location: #9A8254;
-            --entity-npc: #94647A;
-
-            /* Text */
-            --text-primary: #E9DCC0;
-            --text-secondary: #E1C58E;
-            --text-dark: #40382D;
-
-            /* Accents */
-            --accent-gold: #B58A45;
-            --accent-copper: #A65F42;
-            --accent-olive: #78805A;
-            --accent-forest: #65745C;
-
-            /* Borders */
-            --border-dark: #746047;
-            --border-gold: #B58A45;
-
-            /* States */
-            --success: #65745C;
-            --warning: #B58A45;
-            --danger: #A65F42;
-
-            /* Effects */
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-
-            /*Status*/
-            /* Success */
-            --success: #91B96A;
-            --success-bg: #354334;
-            --success-border: #91B96A;
-            --success-text: #C4DDA8;
-
-            /* Warning */
-            --warning: #E5B94F;
-            --warning-bg: #453B28;
-            --warning-border: #E5B94F;
-            --warning-text: #F3D98F;
-
-            /* Danger */
-            --danger: #D66B52;
-            --danger-bg: #472F29;
-            --danger-border: #D66B52;
-            --danger-text: #F0AB98;
-
-
-            /* Active Button */
-            --active-bg: #527F91;
-            --active-border: #8FB5C2;
-            --active-text: #F2E9D5;
-
-            --debug-text: fuchsia;
-            }
-
-
-
-
-/* #####################################################################################################################*/  
-        * {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            margin: 0;
-            width: 100%;
-            height: 100%;
-            font-family: Arial, Helvetica, sans-serif;
-            color: var(--text-secondary);
-        }
-
-        .gameContainer {
-            display: grid;
-
-            width: 100%;
-            height: 100vh;
-
-            grid-template-columns: 180px 1fr;
-            grid-template-rows: 65px 1fr 50px;
-
-            grid-template-areas:
-                "head head"
-                "left middle"
-                "footer footer";
-
-            gap: 5px;
-            padding: 5px;
-
-            background: var(--bg-main);
-        }
-
-        .mainHead {
-            grid-area: head;
-            background: var(--bg-navigation);
-
-            border-radius: 10px;
-            border: 2px solid var(--accent-gold);
-
-            display: flex;
-            gap: 5px;
-
-            /* debug */
-            color: var(--debug-text);
-        }
-        .mainLeft {
-            grid-area: left;
-            background: var(--bg-navigation);
-
-            border-radius: 10px;
-            border: 2px solid var(--accent-gold);
-
-            overflow: auto;
-        }
-        
-
-        .mainMiddle {
-            grid-area: middle;
-            background: var(--bg-navigation);
-
-            border-radius: 10px;
-            border: 2px solid var(--accent-gold);
-        }  
-        .mainFooter {
-            grid-area: footer;
-            background: var(--bg-navigation);
-
-            border-radius: 10px;
-            border: 2px solid var(--accent-gold);
-        }
-
-/* #####################################################################################################################*/ 
-
-        .button{
-            background: var(--bg-panel);
-            color: var(--text-secondary);
-            border: 1px solid var(--surface-sandstone);
-            margin: 5px;
-            font-size: small;
-            text-align: left;
+        <style>
             
-        }
-        .button:hover{
-            border: 1px solid var(--border-gold);
-            border-left: 3px solid var(--border-gold);
-            padding-left: 2px;
-            color: var(--text-primary);
-            cursor: pointer;
-            font-weight: bold;
-            
-        }
-        
-/* #####################################################################################################################*/ 
+        </style>
+    </head>
+    <body>
+        <div id="gameContainer" class="gameContainer">
 
-        h2{
-            color: var(--text-primary);
-        }
+            <div id="mainHead" class="mainHead">
+                
+            </div>
 
-    </style>
-</head>
-<body>
-    <div id="gameContainer" class="gameContainer">
-
-        <div id="mainHead" class="mainHead">
-            
-
-        </div>
-
-        <div id="mainLeft" class="mainLeft">
-            
-            <div id="leftNavContainer" class="leftNavContainer">
+            <div id="mainLeft" class="mainLeft">
+                
+                <div id="leftNavContainer" class="leftNavContainer">
 
             </div>
+                
+            </div>
+
+            <div id="mainMiddle" class="mainMiddle">
             
+            </div>
+
+            <div id="mainFooter" class="mainFooter">
+                
+            </div>
+
         </div>
+    </body>
+    <script type="module" src="main.js">
 
-        <div id="mainMiddle" class="mainMiddle">
-           
-        </div>
-
-        <div id="mainFooter" class="mainFooter">
-            
-        </div>
-
-    </div>
-</body>
-<script type="module" src="main.js">
-
-
-</script>
+    </script>
 </html>
