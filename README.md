@@ -1,4 +1,4 @@
 # Architect
 Idlegame project
 
-https://rayzunata.github.io/Architect/test/architectNEW.html
+https://rayzunata.github.io/Architect/architect.html
