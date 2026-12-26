@@ -1,0 +1,64 @@
+.leftNavContainer {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: nowrap;
+        }
+        .navHeaderContainer{
+            display: flex;
+            border-bottom: 1px solid var(--accent-copper);
+            margin-left: 5px;
+            margin-right: 5px;
+            padding: 0px;
+        }
+        .navItemContainer{
+            display: flex;
+            margin-left: 10px;
+            
+        }
+        .navHeader{
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 5px 0 8px 0;
+            color: #888;
+        }
+        .navIcons{
+            width: 20px;
+            height: 20px;
+
+            margin: 5px;
+            padding: 0px;
+            margin-right: 5px;
+            margin-left: 5px;
+        }
+
+        .leftNavButton{
+            background: var(--bg-panel);
+            color: var(--text-secondary);
+            border: 1px solid var(--surface-sandstone);
+            margin: 5px;
+            font-size: small;
+            text-align: left;
+            width: 80%;
+            height: 80%;
+            
+        }
+        .leftNavButton:hover{
+            border: 1px solid var(--border-gold);
+            border-left: 3px solid var(--border-gold);
+            padding-left: 2px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }
+        .leftNavButton.active{
+            border: 1px solid var(--active-border);
+            border-left: 3px solid var(--active-border);
+            padding-left: 2px;
+            color: var(--active-text);
+            background-color: var(--active-bg);
+            cursor: pointer;
+            font-weight: bold;
+            
+        }

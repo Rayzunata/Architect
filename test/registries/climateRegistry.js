@@ -1,4 +1,4 @@
-export const climates = {
+export const climateRegistry = {
     climateDefault: {
         id: "climateDefault",
         name: "default",

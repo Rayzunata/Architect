@@ -154,8 +154,37 @@ export const item = {
 
             return item;
         },
+
+//##################################################################################
+// wandelt den ID string wieder in ein objekt um
+        getItemFromId(id) {
+
+            const [
+                category,
+                materialGroup,
+                material,
+                form,
+                prefix,
+                suffix,
+                rarity,
+                quality,
+                
+            ] = id.split(':');
+
+            return item.createItem({
+                category,
+                materialGroup,
+                material,
+                form,
+                prefix,
+                suffix,
+                rarity,
+                quality: Number(quality),
+                
+            });
+        },
 //##################################################################################################
-        addItemToInventory(item, inventory){
+        addItemToInventory(item,amount, inventory){
                     console.log(item);
                     let existing = null;
                     
@@ -167,7 +196,8 @@ export const item = {
                         }
                         
                         if (existing) {
-                            existing.amount += item.amount;
+                            existing.amount += amount;
+                            
                             //addLogMessage(existing);
                             console.log("Anzahl ++");
                         } else {

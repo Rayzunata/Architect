@@ -1,4 +1,6 @@
-export const bioms = {
+
+
+export const biomeRegistry = {
     biomDefault: {
         id: "biomDefault",
         name: "Defaultbiom",

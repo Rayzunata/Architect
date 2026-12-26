@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: url(img/5430872.jpg);
+            background-size: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .entryActions{
+            padding: 5px;
+            background-color: rgb(210, 210, 237);
+        }
+        .actionMain {
+            border: 1px solid black;
+            margin: 10px;
+            padding: 5px;
+            background-color: #7f907f;
+        }
+        .actionControls{
+            display: flex;
+        }
+        .actionImg{
+            width: 64px;
+            height: 64px;
+            border: 1px solid black;
+            margin: 5px;
+        }
+        .actionButtons{
+            align-content: center;
+        }
+        .progressContainer{
+            border: 1px solid black;
+            border-radius: 5px;
+            height: 10px;
+            background-color: gainsboro;
+            width: 100%;
+        }
+        .progressFill{
+            border-radius: 5px;
+            height: 10px;
+            background-color: #20d720;
+            width: 0%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>gatherRessource_TEST</h2>
+
+        <button id="buttonStart" >Start</button>
+        <button id="buttonStop" >Stop</button>
+
+        <div id="zähler">-</div>
+
+        <div id="entryMidContainer">
+        </div>
+
+        <hr>
+
+        <div id="entryActions" class="entryActions">
+            <div id="actionMain" class="actionMain">
+                <h3>Erzmine</h3>
+                <div id="actionControls" class="actionControls">
+                    <div id="actionImg" class="actionImg">
+
+                    </div>
+                    <div id="actionButtons" class="actionButtons">
+                        <button>start</button>
+                        <button>stop</button>
+                    </div>
+                </div>
+                <div id="progressContainer" class="progressContainer">
+                    <div id="progressFill" class="progressFill">
+
+                    </div>
+                </div>
+            </div>
+            <!--  -->
+
+            <div id="actionMain" class="actionMain">
+                <h3>Holzfäller</h3>
+                <div id="actionControls" class="actionControls">
+                    <div id="actionImg" class="actionImg">
+
+                    </div>
+                    <div id="actionButtons" class="actionButtons">
+                        <button>start</button>
+                        <button>stop</button>
+                    </div>
+                </div>
+                <div id="progressContainer" class="progressContainer">
+                    <div id="progressFill" class="progressFill">
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h2>mining test</h2>
+        <div id="miningtest" class="miningTest"></div>
+        <button id="btnmining" class="buttonMining">mining</button>
+    
+</body>
+
+<script type="module">
+
+        import {createGame} from "./data/game/createGame.js";
+        import {item} from "./systems/items/item.js";
+        import {renderInventory} from "./ui/renderInventory.js";
+        import {gatheringActivities} from "./data/registries/world/gatheringActivities.js";
+
+        //NEW FILES
+
+        import {oreRegistry} from "./test/oreRegistryNEW.js";
+        
+
+        for (const id in oreRegistry){
+
+            const ore = oreRegistry[id];
+            console.info(ore);
+        }
+
+        const game = createGame();
+
+        const tester = gatheringActivities.miningCopper;
+        console.log(tester);
+        let interv;
+        let count = 0;
+        let start;
+        let ellapsed;
+        let progress;
+        const display = document.getElementById("zähler");
+
+        //---------------------------------------------------------------------
+        //
+        //Fortschritt = (vergangeneMillisekunden / Dauer) * 100
+        //---------------------------------------------------------------------
+        function startGatherRessource(ress) {
+            
+            if (interv) return;// Verhindert mehrere parallele Intervalle
+
+            const progressBar = document.getElementById("progressFill");
+            
+            progress = 0;
+            start = Date.now();
+            interv = setInterval(() => {
+                
+                ellapsed = Date.now() - start;
+                progress = Math.round((ellapsed / 5000) * 100);
+                
+                // console.log(ellapsed);
+                // console.log(progress);
+                
+                progressBar.style.width = progress + "%";
+                if(progress >= 100){
+                    item.addItemToInventory(ress,1, game.player.inventory)
+                    renderInventory(game.player.inventory);
+                    count = count + 1;
+                    display.innerText = count;
+                    // Neue Runde starten
+                    start = Date.now();
+                    progress = 0;
+                    progressBar.style.width = "0%";
+                };
+               
+
+            }, 50);
+        };
+
+        function stopGatherRessource() {
+            clearInterval(interv);
+            interv = null;
+            count = null;
+            display.innerText = "-";
+            console.warn(game);
+        };
+
+
+        document.getElementById("buttonStart").addEventListener("click", function (){
+
+            const ress = item.getItemFromId("resource:wood:ash:plank:massive:none:uncommon:9");
+            startGatherRessource(ress);
+        });
+
+        document.getElementById("buttonStop").addEventListener("click", stopGatherRessource);
+
+        renderInventory(game.player.inventory);
+
+    </script>
+
+</html>

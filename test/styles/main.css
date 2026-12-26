@@ -1,0 +1,174 @@
+
+/* ################################################ CONSTRUCT #########################################################*/  
+@import "/Architect/test/styles/construct/buildings.css";
+@import "/Architect/test/styles/construct/districts.css";
+@import "/Architect/test/styles/construct/locations.css";
+@import "/Architect/test/styles/construct/regions.css";
+@import "/Architect/test/styles/construct/settlements.css";
+
+/* ################################################ CRAFTING #########################################################*/  
+@import "/Architect/test/styles/crafting/alchemy.css";
+@import "/Architect/test/styles/crafting/cooking.css";
+@import "/Architect/test/styles/crafting/hideworking.css";
+@import "/Architect/test/styles/crafting/sewing.css";
+@import "/Architect/test/styles/crafting/smelting.css";
+@import "/Architect/test/styles/crafting/woodworking.css";
+
+
+/* ################################################ GATHERING #########################################################*/  
+@import "/Architect/test/styles/gathering/fishing.css";
+@import "/Architect/test/styles/gathering/herbalism.css";
+@import "/Architect/test/styles/gathering/hunting.css";
+@import "/Architect/test/styles/gathering/mining.css";
+@import "/Architect/test/styles/gathering/lumberjack.css";
+@import "/Architect/test/styles/gathering/scavenge.css";
+
+/* ################################################ PEOPLE #########################################################*/
+@import "/Architect/test/styles/people/hero.css";
+@import "/Architect/test/styles/people/npcs.css";
+@import "/Architect/test/styles/people/quest.css";
+
+/* ################################################ LEFT NAV #########################################################*/
+@import "/Architect/test/styles/leftNav.css";
+
+/* ################################################ MAIN #########################################################*/
+
+:root {
+    /* Backgrounds */
+    --bg-main: #29251F;
+    --bg-navigation: #40382D;
+    --bg-panel: #574936;
+
+    /* Surfaces */
+    --surface-darker: #373027;
+    --surface-wood: #855E45;
+    --surface-sandstone: #cbb991;
+    --surface-pergament: #e8d8b5;
+    --surface-ivory: #f2e9d5;
+
+    /* Entity Colors */
+    --entity-settlement: #527A86;
+    --entity-location: #9A8254;
+            --entity-npc: #94647A;
+
+    /* Text */
+    --text-primary: #E9DCC0;
+    --text-secondary: #E1C58E;
+    --text-dark: #40382D;
+
+    /* Accents */
+    --accent-gold: #B58A45;
+    --accent-copper: #A65F42;
+    --accent-olive: #78805A;
+    --accent-forest: #65745C;
+
+    /* Borders */
+    --border-dark: #746047;
+    --border-gold: #B58A45;
+
+    /* States */
+    --success: #65745C;
+    --warning: #B58A45;
+    --danger: #A65F42;
+
+    /* Effects */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+
+    /*Status*/
+    /* Success */
+    --success: #91B96A;
+    --success-bg: #354334;
+    --success-border: #91B96A;
+    --success-text: #C4DDA8;
+
+    /* Warning */
+    --warning: #E5B94F;
+    --warning-bg: #453B28;
+    --warning-border: #E5B94F;
+    --warning-text: #F3D98F;
+
+    /* Danger */
+    --danger: #D66B52;
+    --danger-bg: #472F29;
+    --danger-border: #D66B52;
+    --danger-text: #F0AB98;
+
+
+    /* Active Button */
+    --active-bg: #527F91;
+    --active-border: #8FB5C2;
+    --active-text: #F2E9D5;
+
+    --debug-text: fuchsia;
+}
+
+* {
+     box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-secondary);
+}
+
+.gameContainer {
+    display: grid;
+
+    width: 100%;
+    height: 100vh;
+
+    grid-template-columns: 180px 1fr;
+    grid-template-rows: 65px 1fr 50px;
+
+    grid-template-areas:
+        "head head"
+        "left middle"
+        "footer footer";
+
+        gap: 5px;
+        padding: 5px;
+
+        background: var(--bg-main);
+}
+
+.mainHead {
+    grid-area: head;
+    background: var(--bg-navigation);
+
+    border-radius: 10px;
+     border: 2px solid var(--accent-gold);
+
+    display: flex;
+    gap: 5px;
+
+    /* debug */
+    color: var(--debug-text);
+}
+.mainLeft {
+    grid-area: left;
+    background: var(--bg-navigation);
+
+    border-radius: 10px;
+    border: 2px solid var(--accent-gold);
+
+    overflow: auto;
+}
+        
+
+.mainMiddle {
+    grid-area: middle;
+    background: var(--bg-navigation);
+
+    border-radius: 10px;
+    border: 2px solid var(--accent-gold);
+}  
+.mainFooter {
+    grid-area: footer;
+    background: var(--bg-navigation);
+
+    border-radius: 10px;
+    border: 2px solid var(--accent-gold);
+}

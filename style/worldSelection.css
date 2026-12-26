@@ -1,132 +1,156 @@
+:root{
+    --accent: rgb(217,21,150);
+    --accent-hover: rgb(245,135,207);
+    --panel-bg: #220a2b;
+    --panel-border: aliceblue;
+}
 
 /* ######################################### WORLD CONTAINER ##################################################*/
 .worldContainer{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 4fr;
     gap: 5px;
 }
 
-.worldListContainer{
-    border: 1px solid rgb(217, 21, 150);
-    /* display: grid;
-    grid-template-columns: 1fr; */
-}
-
-.worldListContainer details{
-    border: 1px solid rgb(217, 21, 150);
-    font-size: small;
-}
+/* shared thin pink border used across many containers */
+.worldListContainer,
+.worldRegionContainer,
+.worldRegionDetailsContainer,
+.worldRegionDistrictContainer,
+.worldDetailsContainer,
+.worldListContainer details,
 .worldListContainer summary{
-    border: 1px solid rgb(217, 21, 150);
-    font-size:large;
+    border: 1px solid var(--accent);
 }
 
-/* ######################################### REGION CONTAINER ##################################################*/
-.worldRegionContainer{
-    border: 1px solid rgb(217, 21, 150);
-}
-
-.worldRegionDetailsContainer{
-    border: 1px solid rgb(217, 21, 150);
-}
-
+/* world details keeps explicit height/scroll */
 .worldDetailsContainer{
-    border: 1px solid rgb(217, 21, 150);
     height: 640px;
     overflow-y: auto;
 }
 
+/* worldListContainer details/summary font sizing */
+.worldListContainer details{
+    font-size: small;
+}
+.worldListContainer summary{
+    font-size: large;
+}
 
-.regionEntry{
-    border: 1px solid rgb(217, 21, 150);
+/* ######################################### PANEL / CARD LAYOUT (reuse instead of duplicating) ############# */
+.panel{
+    border: 1px solid var(--panel-border);
+    border-left: 5px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    border-radius: 5px;
+    padding: 5px;
+    margin: 5px;
+}
+
+/* apply .panel to the elements that shared the same style */
+
+/* .regionDetailsSettlements, .settlementDistricts */
+.regionDetails
+
+{
+    /* reuse the panel styling */
+    border: 1px solid var(--panel-border);
+    border-left: 5px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    border-radius: 5px;
+    padding: 5px;
+    margin: 5px;
+}
+
+.settlementDetails{
+    border: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    border-radius: 5px;
+    padding: 5px;
+    margin: 5px;
+
+}
+
+.districtDetails{
+    border-left: 1px solid white;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  margin-left: 15px;
+}
+
+.settlementContainer{
+    /* border: 3px solid fuchsia; */
+  /* height: 250px; */
+  overflow-y: auto;
+}
+/* .regionDetailsSettlements{
+    border: 1px solid aliceblue;
+    border-left: 5px solid aliceblue;
+} */
+/* .settlementDistricts{
+    border: 1px solid rgb(0, 68, 128);
+    border-left: 5px solid rgb(0, 68, 128);
+} */
+
+/* region header inside panels */
+.regionDetails h4,
+.regionDetailsSettlements h4,
+.settlementDetails h4,
+.districtDetails h4{
+     border-bottom: 1px solid var(--accent);
+     margin: 5px;
+}
+
+/* small text spacing inside panels */
+.regionDetails p,
+.settlementDetails p{
+    margin: 0px;
+    margin-left: 5px;
+}
+
+/* ######################################### ENTRY ROWS / LIST ITEMS ###################################### */
+/* group all items that behave like clickable list entries */
+.regionEntry,
+.regionDetailsSettlements .settlementEntry,
+.regionDetailsLocations .locationEntry,
+.districtRow, .npcRow{
+    border: 1px solid var(--accent);
     margin: 5px;
     margin-left: 10px;
     cursor: pointer;
+    border-left: 6px solid var(--accent);
+    border-radius: 5px;
+    transition: background .12s, border-left .08s;
 }
 
-.regionName{
-    font-size: large;
+/* hover state reused */
+.regionEntry:hover,
+.regionDetailsSettlements .settlementEntry:hover,
+.regionDetailsLocations .locationEntry:hover,
+.districtRow:hover, .npcRow:hover{
+    border-left: 7px solid var(--accent-hover);
+    background: #3b103f;
+}
+
+/* names & icons */
+.regionName,
+.settlementName,
+.districtName{
+    font-size: small;
     margin: 5px;
 }
-.regionIcon{
+.regionIcon,
+.settlementDetailsIcon,
+.settlementNpcIcon,
+.districtIcon{
     margin-right: 5px;
+    width: 25px;
+    height: 25px;
 }
 
-.regionDetails{
-    margin: 5px;
-    margin-left: 5px;
-    border: 1px solid aliceblue;
-    border-left: 5px solid aliceblue;
-    background-color: #220a2b;
-    border-radius: 5px;
-    padding: 5px;
-    
-    
-}
-.regionDetails h4{
-     border-bottom: 1px solid rgb(217, 21, 150);
-     margin: 5px;
-}
-.regionDetails p{
-    margin: 2px;
-}
-
-.regionDetailsModifiers .modifierEntry{
-    margin-left: 10px;
-}
-
-.regionDetailsSettlements{
-    margin: 5px;
-    margin-left: 0px;
-    border: 1px solid aliceblue;
-    border-left: 5px solid aliceblue;
-    border-radius: 5px;
-   
-}
-.regionDetailsSettlements .settlementEntry{
-    margin: 5px;
-    margin-left: 5px;
-  border: 1px solid rgb(217, 21, 150);
-  cursor: pointer;
-  border-left: 6px solid rgb(217, 21, 150);
-  border-radius: 5px;
-    
-}
-
-.settlementEntry:hover{
-    border-left: 7px solid rgb(245, 135, 207);
-    background: #3b103f;
-}
-.regionDetailsSettlements h4{
-    border-bottom: 1px solid rgb(217, 21, 150);
-    
-}
-
-.regionDetailsLocations{
-    margin: 5px;
-    margin-left: 0px;
-    border: 1px solid aliceblue;
-    border-left: 5px solid aliceblue;
-    border-radius: 5px;
-    
-}
-
-.regionDetailsLocations .locationEntry{
-    margin: 5px;
-    margin-left: 5px;
-  border: 1px solid rgb(217, 21, 150);
-  cursor: pointer;
-  border-left: 6px solid rgb(217, 21, 150);
-  border-radius: 5px;
-    
-}
-
-.locationEntry:hover{
-    border-left: 7px solid rgb(245, 135, 207);
-    background: #3b103f;
-}
-
-.settlementIcon ,.locationIcon{
+/* icons that share the same visual treatment */
+.settlementIcon,
+.locationIcon{
     margin: 5px;
     margin-bottom: 0px;
     border-right: 1px solid white;
@@ -134,56 +158,34 @@
     border-radius: 5px;
     padding: 5px;
 }
-/* ######################################### SETTLEMENT CONTAINER ##################################################*/
 
+/* modifier/settlement/location/district specific indents */
+.regionDetailsModifiers .modifierEntry,
+.settlementDetails .modifierEntry,
+.settlementDetails .districtEntry{
+    margin-left: 5px;
+}
+.regionDetailsSettlements .settlementEntry,
+.regionDetailsLocations .locationEntry,
+.districtRow, .npcRow{
+    margin-left: 5px;
+}
+
+/* settlement details specifics */
 .settlementDetails{
-    background-color: #220a2b;
-    border: 1px solid aliceblue;
-    border-left: 5px solid aliceblue;
-    border-radius: 5px;
-    margin: 5px;
     margin-left: 5px;
-}
-
-.settlementnName{
-    font-size: large;
-    margin: 5px;
-}
-.settlementDetailsIcon{
-    margin-right: 5px;
-}
-
-.settlementDetails h4{
-    margin: 5px;
-    margin-left: 5px;
-    border-bottom: 1px solid rgb(217, 21, 150);
 }
 .settlementDetails p{
-    margin: 0px;
+    margin: 0;
     margin-left: 5px;
-}
-.settlementDetails .npcEntry{
-    margin-left: 0px;
-}
-.settlementDetails .modifierEntry{
-    margin-left: 10px;
-}
-.settlementDetails .districtEntry{
-    margin-left: 10px;
 }
 
 /* #################################################### NPC #################################### */
-
 .npcRow{
     display: flex;
-  align-items: anchor-center;
+    align-items: center;
 }
 .settlementNpcIcon{
     width: 25px;
-  height: 25px;
-}
-
-/* #################################################### DISTRICT #################################### */
-.districtRow{
-    margin-left: 5px;
+    height: 25px;
 }

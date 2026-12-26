@@ -1,445 +1,1813 @@
-import { regions as regionRegistry } from "../data/registries/world/regions.js";
-import {worlds as worldRegistry} from "../data/registries/world/worlds.js";
-import { settlements as settlementRegistry } from "../data/registries/world/settlements.js";
-import { locations as locationRegistry} from "../data/registries/world/locations.js";
-import { districts as districtRegistry  } from "../data/registries/world/districts.js";
-import { npcs as npcRegistry  } from "../data/registries/characters/npcs.js";
+import { regions as regionRegistry }
+    from "../data/registries/world/regions.js";
 
-import { getCurrentViewPath } from "../systems/getCurrentViewPath.js";
+import { worlds as worldRegistry }
+    from "../data/registries/world/worlds.js";
+
+import { settlements as settlementRegistry }
+    from "../data/registries/world/settlements.js";
+
+import { locations as locationRegistry }
+    from "../data/registries/world/locations.js";
+
+import { districts as districtRegistry }
+    from "../data/registries/world/districts.js";
+
+import { npcs as npcRegistry }
+    from "../data/registries/characters/npcs.js";
+
+import { getCurrentViewPath }
+    from "../systems/getCurrentViewPath.js";
+
+import { testNPC }
+    from "../actions/npcActions.js";
 
 
-export function renderWorldStructure(){
+// ============================================================
+// HELPER
+// ============================================================
 
-    const entry = document.getElementById("entryMidContainer");
-    entry.innerHTML = ``;
+function element(
+    tag,
+    {
+        className,
+        text,
+        html,
+        attrs = {}
+    } = {},
+    children = []
+) {
+    const e = document.createElement(tag);
 
-    const worldContainer = document.createElement("div");
-    worldContainer.className = "worldContainer";
-    worldContainer.id = "worldContainer";
+    if (className) {
+        e.className = className;
+    }
 
-    const worldListContainer = document.createElement("div");
-    worldListContainer.className = "worldListContainer";
-    worldListContainer.id = "worldListContainer";
-    worldListContainer.textContent = "test";
+    if (text !== undefined) {
+        e.textContent = text;
+    }
 
-    const worldRegionContainer = document.createElement("div");
-    worldRegionContainer.className = "worldRegionContainer";
-    worldRegionContainer.id = "worldRegionContainer";
-    worldRegionContainer.textContent = "test";
+    if (html !== undefined) {
+        e.innerHTML = html;
+    }
 
-    const worldRegionDetailsContainer = document.createElement("div");
-    worldRegionDetailsContainer.className = "worldRegionDetailsContainer";
-    worldRegionDetailsContainer.id = "worldRegionDetailsContainer";
-    worldRegionDetailsContainer.textContent = "test";
+    for (const [key, value] of Object.entries(attrs)) {
+        e.setAttribute(key, value);
+    }
 
-    worldContainer.appendChild(worldListContainer);
-    worldContainer.appendChild(worldRegionContainer);
-    worldContainer.appendChild(worldRegionDetailsContainer);
-
-    entry.appendChild(worldContainer);
-}
-
-export function renderWorldSelection(game){
-
-    const worldListContainer = document.getElementById("worldListContainer");
-
-    worldListContainer.innerHTML = ``;
-
-    for (const worldID in worldRegistry) {
-
-        const world = worldRegistry[worldID];
-
-        const details = document.createElement("details");
-
-        const summary = document.createElement("summary");
-        summary.textContent = world.name;
-
-        const worldOverview = document.createElement("div");
-        worldOverview.innerHTML = `
-            <p>${world.description}</p>
-        `;
-
-        details.appendChild(summary);
-        details.appendChild(worldOverview);
-
-        for (const regionID of world.regions) {
-
-            const region = regionRegistry[regionID];
-
-            const regionEntry = document.createElement("div");
-            regionEntry.textContent = region.name;
-            regionEntry.className = "regionEntry";
-
-            regionEntry.addEventListener("click", () => {
-
-                game.ui.viewPath.length = 0;
-
-                game.ui.viewPath.push(world.id);
-                game.ui.viewPath.push(region.id);
-
-                getCurrentViewPath(game);
-
-                renderRegionDetails(game, world, region);
-            });
-
-            details.appendChild(regionEntry);
+    for (const child of children) {
+        if (child) {
+            e.appendChild(child);
         }
-
-        worldListContainer.appendChild(details);
     }
+
+    return e;
 }
 
-//###########################################################################################################
 
-export function renderRegionDetails(game, world, region){
+// ============================================================
+// PANE ERSTELLEN
+// ============================================================
 
-    const worldRegionContainer = document.getElementById("worldRegionContainer");
-    worldRegionContainer.innerHTML = "";
+function makePane(
+    id,
+    className,
+    placeholder = ''
+) {
+    const node =
+        element(
+            'div',
+            {
+                className,
+                attrs: {
+                    id
+                }
+            }
+        );
 
-    const regionName = document.createElement("div");
-    regionName.className = "regionName";
-
-    const regionIcon = document.createElement("img");
-    regionIcon.src = region.icon;
-    regionIcon.alt = region.name;
-    regionIcon.className = "regionIcon";
-
-    const regionTitle = document.createElement("span");
-    regionTitle.textContent = region.name;
-
-    regionName.appendChild(regionIcon);
-    regionName.appendChild(regionTitle);
-
-
-    const regionDetails = document.createElement("div");
-    regionDetails.className = "regionDetails";
-
-    regionDetails.innerHTML = `
-        <p>id: ${region.id}</p>
-        <p>description: ${region.description}</p>
-        <p>biome: ${region.biome}</p>
-        <p>climate: ${region.climate}</p>
-        <p>size: ${region.size}</p>
-        <p>difficulty: ${region.difficulty}</p>
-        <p>wealth: ${region.wealth}</p>
-        <p>civilization: ${region.civilization}</p>
-        <p>danger: ${region.danger}</p>
-    `;
-
-    // ===== Modifier =====
-
-    const regionDetailsModifiers = document.createElement("div");
-    regionDetailsModifiers.className = "regionDetailsModifiers";
-
-    const modifierTitle = document.createElement("h4");
-    modifierTitle.textContent = "Modifier";
-
-    regionDetailsModifiers.appendChild(modifierTitle);
-
-    for (const modifier of region.modifiers) {
-
-        const modifierEntry = document.createElement("p");
-        modifierEntry.textContent = modifier;
-        modifierEntry.className = "modifierEntry";
-
-        regionDetailsModifiers.appendChild(modifierEntry);
+    if (placeholder) {
+        node.textContent = placeholder;
     }
 
-    regionDetails.appendChild(regionDetailsModifiers);
-
-    // ===== Siedlungen =====
-
-    const regionDetailsSettlements = document.createElement("div");
-    regionDetailsSettlements.className = "regionDetailsSettlements";
-
-    const settlementTitle = document.createElement("h4");
-    settlementTitle.textContent = "Settlements";
-
-    regionDetailsSettlements.appendChild(settlementTitle);
+    return node;
+}
 
 
-    for (const settlementID of region.settlements) {
+// ============================================================
+// REGISTRY HELPER
+// ============================================================
 
-        const settlement = settlementRegistry[settlementID];
+function getFromRegistry(
+    registry,
+    id
+) {
+    const item =
+        registry?.[id];
 
-        const settlementEntry = document.createElement("div");
-        settlementEntry.className = "settlementEntry";
-
-        const settlementIcon = document.createElement("img");
-        settlementIcon.src = settlement.icon;
-        settlementIcon.alt = settlement.name;
-        settlementIcon.className = "settlementIcon";
-
-        const settlementName = document.createElement("span");
-        settlementName.textContent = settlement.name;
-        settlementName.className = "settlementName";
-
-        settlementEntry.appendChild(settlementIcon);
-        settlementEntry.appendChild(settlementName);
-
-        settlementEntry.addEventListener("click", () => {
-
-            game.ui.viewPath.splice(2);
-            game.ui.viewPath.push(settlement.id);
-            getCurrentViewPath(game);
-
-            renderSettlementDetails(game,world,region,settlement);
-
-        });
-
-        regionDetailsSettlements.appendChild(settlementEntry);
+    if (!item) {
+        console.warn(
+            `Missing registry item: ${id}`
+        );
     }
 
-    regionDetails.appendChild(regionDetailsSettlements);
+    return item || null;
+}
 
-    // ===== Locations =====
 
-    const regionDetailsLocations = document.createElement("div");
-    regionDetailsLocations.className = "regionDetailsLocations";
+// ============================================================
+// VIEW PATH
+// ============================================================
 
-    const locationTitle = document.createElement("h4");
-    locationTitle.textContent = "Locations";
+function setViewPath(
+    game,
+    ids = []
+) {
+    game.ui.viewPath.length = 0;
 
-    regionDetailsLocations.appendChild(locationTitle);
-
-    for (const locationID of region.locations) {
-
-        const location = locationRegistry[locationID];
-
-        const locationEntry = document.createElement("div");
-        locationEntry.className = "locationEntry";
-
-        const locationIcon = document.createElement("img");
-        locationIcon.src = location.icon;
-        locationIcon.alt = location.name;
-        locationIcon.className = "locationIcon";
-
-        const locationName = document.createElement("span");
-        locationName.textContent = location.name;
-        locationName.className = "locationName";
-
-        locationEntry.appendChild(locationIcon);
-        locationEntry.appendChild(locationName);
-
-        locationEntry.addEventListener("click", () => {
-
-            game.ui.viewPath.splice(2);
-            game.ui.viewPath.push(location.id);
-            getCurrentViewPath(game);
-
-            renderLocationDetails(game,world,region,location);
-
-        });
-
-        regionDetailsLocations.appendChild(locationEntry);
+    for (const id of ids) {
+        game.ui.viewPath.push(id);
     }
 
-    regionDetails.appendChild(regionDetailsLocations);
+    getCurrentViewPath(game);
+}
 
-    // Einfügen in mittleren Container
 
-    worldRegionContainer.appendChild(regionName);
-    worldRegionContainer.appendChild(regionDetails);
+// ============================================================
+// WORLD STRUCTURE
+// ============================================================
 
-    const worldRegionDetailsContainer = document.getElementById(
-        "worldRegionDetailsContainer"
+export function renderWorldStructure() {
+
+    const entry =
+        document.getElementById(
+            'entryMidContainer'
+        );
+
+    if (!entry) {
+        return;
+    }
+
+    entry.textContent = '';
+
+
+    const worldContainer =
+        element(
+            'div',
+            {
+                className:
+                    'worldContainer',
+
+                attrs: {
+                    id:
+                        'worldContainer'
+                }
+            }
+        );
+
+
+    const worldListContainer =
+        makePane(
+            'worldListContainer',
+            'worldListContainer'
+        );
+
+
+    const worldRegionContainer =
+        makePane(
+            'worldRegionContainer',
+            'worldRegionContainer'
+        );
+
+
+    worldContainer.appendChild(
+        worldListContainer
     );
 
-    worldRegionDetailsContainer.innerHTML = "";
+    worldContainer.appendChild(
+        worldRegionContainer
+    );
 
+
+    entry.appendChild(
+        worldContainer
+    );
 }
 
-export function renderSettlementDetails(game, world, region, settlement){
-    const entry = document.getElementById("worldRegionDetailsContainer");
-    entry.innerHTML = ``;
-    
-    const settlementnName = document.createElement("div");
-    settlementnName.className = "settlementnName";
 
-    const settlementIcon = document.createElement("img");
-    settlementIcon.src = settlement.icon;
-    settlementIcon.alt = settlement.name;
-    settlementIcon.className = "settlementDetailsIcon";
+// ============================================================
+// WORLD AUSWAHL
+// ============================================================
 
-    const settlementTitle = document.createElement("span");
-    settlementTitle.textContent = settlement.name;
+export function renderWorldSelection(game) {
 
-    settlementnName.appendChild(settlementIcon);
-    settlementnName.appendChild(settlementTitle);
+    const worldListContainer =
+        document.getElementById(
+            'worldListContainer'
+        );
+
+    if (!worldListContainer) {
+        return;
+    }
+
+    worldListContainer.textContent = '';
 
 
-    const settlementDetails = document.createElement("div");
-    settlementDetails.className = "settlementDetails";
-    settlementDetails.innerHTML = `
-        <p>id: ${settlement.id}</p>
-        <p>description: ${settlement.description}</p>
-        
-        <p>type: ${settlement.type}</p>
-        <p>population: ${settlement.population}</p>
-        
-        <p>wealth: ${settlement.wealth}</p>
-        <p>faction: ${settlement.faction}</p>
-        <p>sicherheit: ${settlement.sicherheit}</p>
-    
-    `;
+    const frag =
+        document.createDocumentFragment();
 
-    //NPC´s SETTLEMENT
-    const settlementNpcs = document.createElement("div");
-    settlementNpcs.className = "settlementNpcs";
 
-    
+    for (
+        const world
+        of Object.values(worldRegistry)
+    ) {
 
-    const npcsTitle = document.createElement("h4");
-    npcsTitle.textContent = "NPC´s";
+        // ----------------------------------------------------
+        // WORLD
+        // ----------------------------------------------------
 
-    settlementNpcs.appendChild(npcsTitle);
+        const worldDetails =
+            element(
+                'details',
+                {
+                    className:
+                        'worldEntry'
+                }
+            );
 
-        for (const npcID of settlement.npcs) {
+        worldDetails.open = true;
 
-    const npc = npcRegistry[npcID];
 
-    const npcRow = document.createElement("div");
-    npcRow.className = "npcRow";
+        const worldSummary =
+            element(
+                'summary',
+                {
+                    className:
+                        'worldSummary',
 
-    const settlementNpcIcon = document.createElement("img");
-    settlementNpcIcon.src = npc.icon;
-    settlementNpcIcon.alt = npc.name;
-    settlementNpcIcon.className = "settlementNpcIcon";
+                    text:
+                        world.name
+                }
+            );
 
-    const npcEntry = document.createElement("span");
-    npcEntry.textContent = npc.name;
-    npcEntry.className = "npcEntry";
 
-    npcRow.appendChild(settlementNpcIcon);
-    npcRow.appendChild(npcEntry);
+        worldDetails.appendChild(
+            worldSummary
+        );
 
-    settlementNpcs.appendChild(npcRow);
-}
 
-settlementDetails.appendChild(settlementNpcs);
+        // ----------------------------------------------------
+        // WORLD BESCHREIBUNG
+        // ----------------------------------------------------
 
-    //MODIFIERS SETTLEMENT
-    const settlementModifiers = document.createElement("div");
-    settlementModifiers.className = "settlementModifiers";
+        const worldOverview =
+            element(
+                'div',
+                {
+                    className:
+                        'worldOverview'
+                }
+            );
 
-    const modifierTitle = document.createElement("h4");
-    modifierTitle.textContent = "Modifiers";
 
-    settlementModifiers.appendChild(modifierTitle);
+        if (world.description) {
 
-        for (const modifierID in settlement.modifiers) {
-
-            const modifier = settlement.modifiers[modifierID];
-
-            const modifierEntry = document.createElement("p");
-            modifierEntry.textContent = modifier;
-            modifierEntry.className = "modifierEntry";
-
-            settlementModifiers.appendChild(modifierEntry);
+            worldOverview.appendChild(
+                element(
+                    'p',
+                    {
+                        text:
+                            world.description
+                    }
+                )
+            );
         }
 
-    settlementDetails.appendChild(settlementModifiers);
 
-    //DISTRICTS SETTLEMENT
-const settlementDistricts = document.createElement("div");
-settlementDistricts.className = "settlementDistricts";
+        worldDetails.appendChild(
+            worldOverview
+        );
 
-const districtTitle = document.createElement("h4");
-districtTitle.textContent = "Distrikte";
 
-settlementDistricts.appendChild(districtTitle);
+        // ----------------------------------------------------
+        // REGIONEN
+        // ----------------------------------------------------
 
-for (const districtID of settlement.districts) {
+        const regionsContainer =
+            element(
+                'div',
+                {
+                    className:
+                        'worldRegionsContainer'
+                }
+            );
 
-    const district = districtRegistry[districtID];
 
-    const districtRow = document.createElement("div");
-    districtRow.className = "districtRow";
+        const regionIDs =
+            Array.isArray(
+                world.regions
+            )
+                ? world.regions
+                : [];
 
-    const districtIcon = document.createElement("img");
-    districtIcon.src = district.icon;
-    districtIcon.alt = district.name;
-    districtIcon.className = "districtIcon";
 
-    const districtEntry = document.createElement("span");
-    districtEntry.textContent = district.name;
-    districtEntry.className = "districtEntry";
+        for (
+            const regionID
+            of regionIDs
+        ) {
 
-    districtRow.appendChild(districtIcon);
-    districtRow.appendChild(districtEntry);
+            const region =
+                getFromRegistry(
+                    regionRegistry,
+                    regionID
+                );
 
-    settlementDistricts.appendChild(districtRow);
-}
 
-settlementDetails.appendChild(settlementDistricts);
+            if (!region) {
+                continue;
+            }
 
-    //LOCATIONS SETTLEMENT
-    const settlementLocations = document.createElement("div");
-    settlementLocations.className = "settlementLocations";
 
-    const locationTitle = document.createElement("h4");
-    locationTitle.textContent = "Locations";
+            const regionEntry =
+                element(
+                    'div',
+                    {
+                        className:
+                            'regionEntry',
 
-    settlementLocations.appendChild(locationTitle);
+                        text:
+                            region.name
+                    }
+                );
 
-        for (const locationID in settlement.locations) {
 
-            const location = settlement.locations[locationID];
+            regionEntry.addEventListener(
+                'click',
+                () => {
 
-            const locationEntry = document.createElement("p");
-            locationEntry.textContent = location;
-            locationEntry.className = "locationEntry";
+                    setViewPath(
+                        game,
+                        [
+                            world.id,
+                            region.id
+                        ]
+                    );
 
-            settlementLocations.appendChild(locationEntry);
 
-            //SOMETHING IN LOCATIONS??? ACTIVITIES?? NPCS ??
+                    renderRegionHierarchy(
+                        game,
+                        world,
+                        region
+                    );
+                }
+            );
+
+
+            regionsContainer.appendChild(
+                regionEntry
+            );
         }
 
-    settlementDetails.appendChild(settlementLocations);
-    
-    //QUEST´s SETTLEMENT
-    const settlementQuests = document.createElement("div");
-    settlementQuests.className = "settlementQuests";
 
-    const questTitle = document.createElement("h4");
-    questTitle.textContent = "Quests";
+        worldDetails.appendChild(
+            regionsContainer
+        );
 
-    settlementQuests.appendChild(questTitle);
 
-        for (const questID in settlement.quests) {
+        frag.appendChild(
+            worldDetails
+        );
+    }
 
-            const quest = settlement.quests[questID];
 
-            const questEntry = document.createElement("p");
-            questEntry.textContent = quest;
-            questEntry.className = "questEntry";
-
-            settlementQuests.appendChild(questEntry);
-
-            //SOMETHING IN LOCATIONS??? ACTIVITIES?? NPCS ??
-        }
-
-    settlementDetails.appendChild(settlementQuests);
-
-    entry.appendChild(settlementnName);
-    entry.appendChild(settlementDetails);
-
+    worldListContainer.appendChild(
+        frag
+    );
 }
 
-export function renderLocationDetails(game, world, region, location){
-    const entry = document.getElementById("worldRegionDetailsContainer");
-    entry.innerHTML = ``;
-    
-    const locationDetails = document.createElement("div");
-    locationDetails.className = "locationDetails";
-    
-    const locationTitle = document.createElement("h4");
-    locationTitle.textContent = location.name;
 
-    locationDetails.appendChild(locationTitle);
+// ============================================================
+// REGION HIERARCHIE
+// ============================================================
 
-    
+export function renderRegionHierarchy(
+    game,
+    world,
+    region
+) {
 
-    entry.appendChild(locationDetails);
+    const worldRegionContainer =
+        document.getElementById(
+            'worldRegionContainer'
+        );
 
+
+    if (!worldRegionContainer) {
+        return;
+    }
+
+
+    worldRegionContainer.textContent = '';
+
+
+    // ========================================================
+    // REGION HEADER
+    // ========================================================
+
+    const header =
+        element(
+            'div',
+            {
+                className:
+                    'regionName'
+            },
+            [
+
+                element(
+                    'img',
+                    {
+                        className:
+                            'regionIcon',
+
+                        attrs: {
+                            src:
+                                region?.icon ||
+                                '',
+
+                            alt:
+                                region?.name ||
+                                ''
+                        }
+                    }
+                ),
+
+                element(
+                    'span',
+                    {
+                        text:
+                            region?.name ||
+                            ''
+                    }
+                )
+
+            ]
+        );
+
+
+    worldRegionContainer.appendChild(
+        header
+    );
+
+
+    // ========================================================
+    // REGION DETAILS
+    // ========================================================
+
+    const regionDetails =
+        element(
+            'div',
+            {
+                className:
+                    'regionDetails'
+            }
+        );
+
+
+    const infoPairs = [
+
+        [
+            'id',
+            region?.id
+        ],
+
+        [
+            'description',
+            region?.description
+        ],
+
+        [
+            'biome',
+            region?.biome
+        ],
+
+        [
+            'climate',
+            region?.climate
+        ],
+
+        [
+            'size',
+            region?.size
+        ],
+
+        [
+            'difficulty',
+            region?.difficulty
+        ],
+
+        [
+            'wealth',
+            region?.wealth
+        ],
+
+        [
+            'civilization',
+            region?.civilization
+        ],
+
+        [
+            'danger',
+            region?.danger
+        ]
+
+    ];
+
+
+    for (
+        const [label, value]
+        of infoPairs
+    ) {
+
+        regionDetails.appendChild(
+
+            element(
+                'p',
+                {
+                    text:
+                        `${label}: ${
+                            value !== undefined &&
+                            value !== null
+                                ? value
+                                : ''
+                        }`
+                }
+            )
+        );
+    }
+
+
+    // ========================================================
+    // REGION MODIFIERS
+    // ========================================================
+
+    const modifiersBox =
+        element(
+            'div',
+            {
+                className:
+                    'regionDetailsModifiers'
+            },
+            [
+
+                element(
+                    'h4',
+                    {
+                        text:
+                            'Modifiers'
+                    }
+                )
+
+            ]
+        );
+
+
+    if (
+        Array.isArray(
+            region?.modifiers
+        ) &&
+        region.modifiers.length
+    ) {
+
+        for (
+            const modifier
+            of region.modifiers
+        ) {
+
+            modifiersBox.appendChild(
+
+                element(
+                    'p',
+                    {
+                        text:
+                            modifier,
+
+                        className:
+                            'modifierEntry'
+                    }
+                )
+            );
+        }
+
+    } else {
+
+        modifiersBox.appendChild(
+
+            element(
+                'p',
+                {
+                    text:
+                        '—',
+
+                    className:
+                        'modifierEmpty'
+                }
+            )
+        );
+    }
+
+
+    regionDetails.appendChild(
+        modifiersBox
+    );
+
+
+    // ========================================================
+    // SETTLEMENTS
+    // ========================================================
+
+    const settlementsBox =
+        element(
+            'div',
+            {
+                className:
+                    'regionDetailsSettlements'
+            },
+            [
+
+                element(
+                    'h4',
+                    {
+                        text:
+                            'Settlements'
+                    }
+                )
+
+            ]
+        );
+
+
+    if (
+        Array.isArray(
+            region?.settlements
+        ) &&
+        region.settlements.length
+    ) {
+
+        const settlementsFrag =
+            document.createDocumentFragment();
+
+
+        for (
+            const settlementID
+            of region.settlements
+        ) {
+
+            const settlement =
+                getFromRegistry(
+                    settlementRegistry,
+                    settlementID
+                );
+
+
+            if (!settlement) {
+                continue;
+            }
+
+
+            // =================================================
+            // EINZELNE STADT
+            // =================================================
+
+            const settlementContainer =
+                element(
+                    'details',
+                    {
+                        className:
+                            'settlementContainer'
+                    }
+                );
+
+
+            // -------------------------------------------------
+            // STADT HEADER
+            // -------------------------------------------------
+
+            const settlementSummary =
+                element(
+                    'summary',
+                    {
+                        className:
+                            'settlementEntry'
+                    },
+                    [
+
+                        element(
+                            'img',
+                            {
+                                className:
+                                    'settlementIcon',
+
+                                attrs: {
+                                    src:
+                                        settlement.icon ||
+                                        '',
+
+                                    alt:
+                                        settlement.name ||
+                                        ''
+                                }
+                            }
+                        ),
+
+                        element(
+                            'span',
+                            {
+                                text:
+                                    settlement.name ||
+                                    'Unnamed Settlement',
+
+                                className:
+                                    'settlementName'
+                            }
+                        )
+
+                    ]
+                );
+
+
+            settlementContainer.appendChild(
+                settlementSummary
+            );
+
+
+            // =================================================
+            // STADT DETAILS
+            // =================================================
+
+            const settlementDetails =
+                element(
+                    'div',
+                    {
+                        className:
+                            'settlementDetails'
+                    }
+                );
+
+
+            const settlementInfoPairs = [
+
+                [
+                    'id',
+                    settlement?.id
+                ],
+
+                [
+                    'description',
+                    settlement?.description
+                ],
+
+                [
+                    'type',
+                    settlement?.type
+                ],
+
+                [
+                    'population',
+                    settlement?.population
+                ],
+
+                [
+                    'wealth',
+                    settlement?.wealth
+                ],
+
+                [
+                    'faction',
+                    settlement?.faction
+                ],
+
+                [
+                    'sicherheit',
+                    settlement?.sicherheit
+                ]
+
+            ];
+
+
+            for (
+                const [label, value]
+                of settlementInfoPairs
+            ) {
+
+                settlementDetails.appendChild(
+
+                    element(
+                        'p',
+                        {
+                            text:
+                                `${label}: ${
+                                    value !== undefined &&
+                                    value !== null
+                                        ? value
+                                        : ''
+                                }`
+                        }
+                    )
+                );
+            }
+
+
+            // =================================================
+            // STADT NPCs
+            // =================================================
+
+            const settlementNpcs =
+                element(
+                    'div',
+                    {
+                        className:
+                            'settlementNpcs'
+                    },
+                    [
+
+                        element(
+                            'h4',
+                            {
+                                text:
+                                    'NPCs'
+                            }
+                        )
+
+                    ]
+                );
+
+
+            if (
+                Array.isArray(
+                    settlement?.npcs
+                ) &&
+                settlement.npcs.length
+            ) {
+
+                for (
+                    const npcID
+                    of settlement.npcs
+                ) {
+
+                    const npc =
+                        getFromRegistry(
+                            npcRegistry,
+                            npcID
+                        );
+
+
+                    if (!npc) {
+                        continue;
+                    }
+
+
+                    const npcRow =
+                        element(
+                            'div',
+                            {
+                                className:
+                                    'npcRow'
+                            },
+                            [
+
+                                element(
+                                    'img',
+                                    {
+                                        className:
+                                            'settlementNpcIcon',
+
+                                        attrs: {
+                                            src:
+                                                npc.icon ||
+                                                '',
+
+                                            alt:
+                                                npc.name ||
+                                                ''
+                                        }
+                                    }
+                                ),
+
+                                element(
+                                    'span',
+                                    {
+                                        text:
+                                            npc.name +" ~ "+ npc.title,
+
+                                        className:
+                                            'npcEntry'
+                                    }
+                                )
+
+                            ]
+                        );
+
+
+                    npcRow.addEventListener(
+                        'click',
+                        () => {
+
+                            testNPC(
+                                game,
+                                npc
+                            );
+
+                        }
+                    );
+
+
+                    settlementNpcs.appendChild(
+                        npcRow
+                    );
+                }
+
+            } else {
+
+                settlementNpcs.appendChild(
+
+                    element(
+                        'p',
+                        {
+                            text:
+                                'No NPCs.'
+                        }
+                    )
+                );
+            }
+
+
+            settlementDetails.appendChild(
+                settlementNpcs
+            );
+
+
+            // =================================================
+            // MODIFIERS
+            // =================================================
+
+            const settlementModifiers =
+                element(
+                    'div',
+                    {
+                        className:
+                            'settlementModifiers'
+                    },
+                    [
+
+                        element(
+                            'h4',
+                            {
+                                text:
+                                    'Modifiers'
+                            }
+                        )
+
+                    ]
+                );
+
+
+            if (
+                Array.isArray(
+                    settlement?.modifiers
+                ) &&
+                settlement.modifiers.length
+            ) {
+
+                for (
+                    const modifier
+                    of settlement.modifiers
+                ) {
+
+                    settlementModifiers.appendChild(
+
+                        element(
+                            'p',
+                            {
+                                text:
+                                    modifier,
+
+                                className:
+                                    'modifierEntry'
+                            }
+                        )
+                    );
+                }
+
+            } else {
+
+                settlementModifiers.appendChild(
+
+                    element(
+                        'p',
+                        {
+                            text:
+                                '—'
+                        }
+                    )
+                );
+            }
+
+
+            settlementDetails.appendChild(
+                settlementModifiers
+            );
+
+
+            // =================================================
+            // DISTRIKTE
+            // =================================================
+
+            const settlementDistricts =
+                element(
+                    'div',
+                    {
+                        className:
+                            'settlementDistricts'
+                    },
+                    [
+
+                        element(
+                            'h4',
+                            {
+                                text:
+                                    'Districts'
+                            }
+                        )
+
+                    ]
+                );
+
+
+            if (
+                Array.isArray(
+                    settlement?.districts
+                ) &&
+                settlement.districts.length
+            ) {
+
+                for (
+                    const districtID
+                    of settlement.districts
+                ) {
+
+                    const district =
+                        getFromRegistry(
+                            districtRegistry,
+                            districtID
+                        );
+
+
+                    if (!district) {
+                        continue;
+                    }
+
+
+                    // -----------------------------------------
+                    // DISTRICT CONTAINER
+                    // -----------------------------------------
+
+                    const districtContainer =
+                        element(
+                            'details',
+                            {
+                                className:
+                                    'districtContainer'
+                            }
+                        );
+
+
+                    // -----------------------------------------
+                    // DISTRICT HEADER
+                    // -----------------------------------------
+
+                    const districtSummary =
+                        element(
+                            'summary',
+                            {
+                                className:
+                                    'districtRow'
+                            },
+                            [
+
+                                element(
+                                    'img',
+                                    {
+                                        className:
+                                            'districtIcon',
+
+                                        attrs: {
+                                            src:
+                                                district.icon ||
+                                                '',
+
+                                            alt:
+                                                district.name ||
+                                                ''
+                                        }
+                                    }
+                                ),
+
+                                element(
+                                    'span',
+                                    {
+                                        text:
+                                            district.name ||
+                                            'Unnamed District',
+
+                                        className:
+                                            'districtEntry'
+                                    }
+                                )
+
+                            ]
+                        );
+
+
+                    districtContainer.appendChild(
+                        districtSummary
+                    );
+
+
+                    // -----------------------------------------
+                    // DISTRICT DETAILS
+                    // -----------------------------------------
+
+                    const districtDetails =
+                        element(
+                            'div',
+                            {
+                                className:
+                                    'districtDetails'
+                            }
+                        );
+
+
+                    const districtInfoPairs = [
+
+                        [
+                            'id',
+                            district?.id
+                        ],
+
+                        [
+                            'type',
+                            district?.type
+                        ],
+
+                        [
+                            'population',
+                            district?.population
+                        ]
+
+                    ];
+
+
+                    for (
+                        const [label, value]
+                        of districtInfoPairs
+                    ) {
+
+                        districtDetails.appendChild(
+
+                            element(
+                                'p',
+                                {
+                                    text:
+                                        `${label}: ${
+                                            value !== undefined &&
+                                            value !== null
+                                                ? value
+                                                : ''
+                                        }`
+                                }
+                            )
+                        );
+                    }
+
+
+                    // -----------------------------------------
+                    // FEATURES
+                    // -----------------------------------------
+
+                    const featuresBox =
+                        element(
+                            'div',
+                            {
+                                className:
+                                    'districtFeatures'
+                            },
+                            [
+
+                                element(
+                                    'h4',
+                                    {
+                                        text:
+                                            'Features'
+                                    }
+                                )
+
+                            ]
+                        );
+
+
+                    if (
+                        Array.isArray(
+                            district?.features
+                        ) &&
+                        district.features.length
+                    ) {
+
+                        for (
+                            const feature
+                            of district.features
+                        ) {
+
+                            featuresBox.appendChild(
+
+                                element(
+                                    'p',
+                                    {
+                                        text:
+                                            feature
+                                    }
+                                )
+                            );
+                        }
+
+                    } else {
+
+                        featuresBox.appendChild(
+
+                            element(
+                                'p',
+                                {
+                                    text:
+                                        '—'
+                                }
+                            )
+                        );
+                    }
+
+
+                    districtDetails.appendChild(
+                        featuresBox
+                    );
+
+
+                    // -----------------------------------------
+                    // DISTRICT NPCs
+                    // -----------------------------------------
+
+                    const districtNpcs =
+                        element(
+                            'div',
+                            {
+                                className:
+                                    'districtNpcs'
+                            },
+                            [
+
+                                element(
+                                    'h4',
+                                    {
+                                        text:
+                                            'NPCs'
+                                    }
+                                )
+
+                            ]
+                        );
+
+
+                    if (
+                        Array.isArray(
+                            district?.npcs
+                        ) &&
+                        district.npcs.length
+                    ) {
+
+                        for (
+                            const npcID
+                            of district.npcs
+                        ) {
+
+                            const npc =
+                                getFromRegistry(
+                                    npcRegistry,
+                                    npcID
+                                );
+
+
+                            if (!npc) {
+                                continue;
+                            }
+
+
+                            // ---------------------------------
+                            // NPC ROW
+                            // ---------------------------------
+
+                            const npcRow =
+                                element(
+                                    'div',
+                                    {
+                                        className:
+                                            'npcRow'
+                                    },
+                                    [
+
+                                        element(
+                                            'img',
+                                            {
+                                                className:
+                                                    'settlementNpcIcon',
+
+                                                attrs: {
+                                                    src:
+                                                        npc.icon ||
+                                                        '',
+
+                                                    alt:
+                                                        npc.name ||
+                                                        ''
+                                                }
+                                            }
+                                        ),
+
+                                        element(
+                                            'span',
+                                            {
+                                                text:
+                                                    npc.name +" ~ "+ npc.title ||
+                                                    'Unnamed NPC',
+
+                                                className:
+                                                    'npcEntry'
+                                            }
+                                        )
+
+                                    ]
+                                );
+
+
+                            // ---------------------------------
+                            // NPC CLICK
+                            // ---------------------------------
+
+                            npcRow.addEventListener(
+                                'click',
+                                () => {
+
+                                    testNPC(
+                                        game,
+                                        npc
+                                    );
+
+                                }
+                            );
+
+
+                            districtNpcs.appendChild(
+                                npcRow
+                            );
+                        }
+
+                    } else {
+
+                        districtNpcs.appendChild(
+
+                            element(
+                                'p',
+                                {
+                                    text:
+                                        'No NPCs.'
+                                }
+                            )
+                        );
+                    }
+
+
+                    districtDetails.appendChild(
+                        districtNpcs
+                    );
+
+
+                    // -----------------------------------------
+                    // DISTRICT IN CONTAINER
+                    // -----------------------------------------
+
+                    districtContainer.appendChild(
+                        districtDetails
+                    );
+
+
+                    settlementDistricts.appendChild(
+                        districtContainer
+                    );
+                }
+
+            } else {
+
+                settlementDistricts.appendChild(
+
+                    element(
+                        'p',
+                        {
+                            text:
+                                'No districts.'
+                        }
+                    )
+                );
+            }
+
+
+            settlementDetails.appendChild(
+                settlementDistricts
+            );
+
+
+            // =================================================
+            // LOCATIONS
+            // =================================================
+
+            const settlementLocations =
+                element(
+                    'div',
+                    {
+                        className:
+                            'settlementLocations'
+                    },
+                    [
+
+                        element(
+                            'h4',
+                            {
+                                text:
+                                    'Locations'
+                            }
+                        )
+
+                    ]
+                );
+
+
+            const locations =
+                Array.isArray(
+                    settlement?.locations
+                )
+                    ? settlement.locations
+                    : Object.values(
+                        settlement?.locations ||
+                        {}
+                    );
+
+
+            if (locations.length) {
+
+                for (
+                    const locItem
+                    of locations
+                ) {
+
+                    const location =
+                        getFromRegistry(
+                            locationRegistry,
+                            locItem
+                        ) ||
+                        (
+                            typeof locItem ===
+                            'object'
+                                ? locItem
+                                : null
+                        );
+
+
+                    if (location) {
+
+                        const locationEntry =
+                            element(
+                                'div',
+                                {
+                                    className:
+                                        'locationEntry'
+                                },
+                                [
+
+                                    element(
+                                        'img',
+                                        {
+                                            className:
+                                                'locationIcon',
+
+                                            attrs: {
+                                                src:
+                                                    location.icon ||
+                                                    '',
+
+                                                alt:
+                                                    location.name ||
+                                                    ''
+                                            }
+                                        }
+                                    ),
+
+                                    element(
+                                        'span',
+                                        {
+                                            text:
+                                                location.name ||
+                                                String(locItem)
+                                        }
+                                    )
+
+                                ]
+                            );
+
+
+                        settlementLocations.appendChild(
+                            locationEntry
+                        );
+
+                    } else {
+
+                        settlementLocations.appendChild(
+
+                            element(
+                                'p',
+                                {
+                                    text:
+                                        String(locItem),
+
+                                    className:
+                                        'locationEntry'
+                                }
+                            )
+                        );
+                    }
+                }
+
+            } else {
+
+                settlementLocations.appendChild(
+
+                    element(
+                        'p',
+                        {
+                            text:
+                                'No locations.'
+                        }
+                    )
+                );
+            }
+
+
+            settlementDetails.appendChild(
+                settlementLocations
+            );
+
+
+            // =================================================
+            // QUESTS
+            // =================================================
+
+            const settlementQuests =
+                element(
+                    'div',
+                    {
+                        className:
+                            'settlementQuests'
+                    },
+                    [
+
+                        element(
+                            'h4',
+                            {
+                                text:
+                                    'Quests'
+                            }
+                        )
+
+                    ]
+                );
+
+
+            const quests =
+                Array.isArray(
+                    settlement?.quests
+                )
+                    ? settlement.quests
+                    : Object.values(
+                        settlement?.quests ||
+                        {}
+                    );
+
+
+            if (quests.length) {
+
+                for (
+                    const quest
+                    of quests
+                ) {
+
+                    settlementQuests.appendChild(
+
+                        element(
+                            'p',
+                            {
+                                text:
+                                    String(quest),
+
+                                className:
+                                    'questEntry'
+                            }
+                        )
+                    );
+                }
+
+            } else {
+
+                settlementQuests.appendChild(
+
+                    element(
+                        'p',
+                        {
+                            text:
+                                'No quests.'
+                        }
+                    )
+                );
+            }
+
+
+            settlementDetails.appendChild(
+                settlementQuests
+            );
+
+
+            // =================================================
+            // STADT DETAILS ABSCHLIESSEN
+            // =================================================
+
+            settlementContainer.appendChild(
+                settlementDetails
+            );
+
+
+            settlementsFrag.appendChild(
+                settlementContainer
+            );
+        }
+
+
+        settlementsBox.appendChild(
+            settlementsFrag
+        );
+
+    } else {
+
+        settlementsBox.appendChild(
+
+            element(
+                'p',
+                {
+                    text:
+                        'No settlements.'
+                }
+            )
+        );
+    }
+
+
+    regionDetails.appendChild(
+        settlementsBox
+    );
+
+
+    // ========================================================
+    // REGION LOCATIONS
+    // ========================================================
+
+    const locationsBox =
+        element(
+            'div',
+            {
+                className:
+                    'regionDetailsLocations'
+            },
+            [
+
+                element(
+                    'h4',
+                    {
+                        text:
+                            'Locations'
+                    }
+                )
+
+            ]
+        );
+
+
+    if (
+        Array.isArray(
+            region?.locations
+        ) &&
+        region.locations.length
+    ) {
+
+        for (
+            const locationID
+            of region.locations
+        ) {
+
+            const location =
+                getFromRegistry(
+                    locationRegistry,
+                    locationID
+                );
+
+
+            if (!location) {
+                continue;
+            }
+
+
+            const row =
+                element(
+                    'div',
+                    {
+                        className:
+                            'locationEntry'
+                    },
+                    [
+
+                        element(
+                            'img',
+                            {
+                                className:
+                                    'locationIcon',
+
+                                attrs: {
+                                    src:
+                                        location.icon ||
+                                        '',
+
+                                    alt:
+                                        location.name ||
+                                        ''
+                                }
+                            }
+                        ),
+
+                        element(
+                            'span',
+                            {
+                                text:
+                                    location.name,
+
+                                className:
+                                    'locationName'
+                            }
+                        )
+
+                    ]
+                );
+
+
+            locationsBox.appendChild(
+                row
+            );
+        }
+
+    } else {
+
+        locationsBox.appendChild(
+
+            element(
+                'p',
+                {
+                    text:
+                        'No locations.'
+                }
+            )
+        );
+    }
+
+
+    regionDetails.appendChild(
+        locationsBox
+    );
+
+
+    // ========================================================
+    // REGION IN CONTAINER
+    // ========================================================
+
+    worldRegionContainer.appendChild(
+        regionDetails
+    );
 }
