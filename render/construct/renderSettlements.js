@@ -83,12 +83,17 @@ function createDetailRow(label, value, className) {
     labelElement.className = `${className}Label`;
     labelElement.textContent = label;
 
-    const valueElement = document.createElement("p");
-    valueElement.className = `${className}Text`;
-    valueElement.textContent = value;
+    const listElement = document.createElement("ul");
+    listElement.className = `${className}List`;
+
+    const listItem = document.createElement("li");
+    listItem.textContent = value;
+
+    listElement.appendChild(listItem);
 
     container.appendChild(labelElement);
-    container.appendChild(valueElement);
+    container.appendChild(listElement);
+    container.appendChild(createSeparationLine());
 
     return container;
 }
@@ -132,7 +137,7 @@ function createArrayDetail(label, array, className,registry) {
 function createSeparationLine() {
 
     const lineSepparation = document.createElement("hr");
-    lineSepparation.className = "lineSepparation";
+    lineSepparation.className = "settlementLineSepparation";
 
     return lineSepparation;
 }
@@ -141,7 +146,7 @@ function renderSettlementDetails(settlement) {
 
     const settlementDetails = [
         {
-            label: "Descr.: ",
+            label: "Description: ",
             value: settlement.description,
             className: "settlementDescription"
 
@@ -194,8 +199,6 @@ function renderSettlementDetails(settlement) {
         );
     });
 
-    settlementView.appendChild(createSeparationLine());
-
     settlementView.appendChild(
             createArrayDetail(
                 "NPCs:",
@@ -213,17 +216,6 @@ function renderSettlementDetails(settlement) {
                 settlement.modifiers,
                 "settlementModifiers",
                 modifiersRegistry
-            )
-        );
-
-    settlementView.appendChild(createSeparationLine());
-
-    settlementView.appendChild(
-            createArrayDetail(
-                "Locations:",
-                settlement.locations,
-                "settlementLocations",
-                locationsRegistry
             )
         );
 

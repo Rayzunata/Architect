@@ -369,7 +369,7 @@ Settlements are populated areas within a Region. They contain Buildings, Distric
 
 ```javascript
 const defaultCity = {
-    id: "defaultcity",
+    id: "defaultCity",
     name: "Defaultcity",
     description: "xyz",
     icon: "./img/icons/iconCity.svg",
@@ -377,25 +377,15 @@ const defaultCity = {
     img: "/img/missing_artwork.png",
     wealth: 1,
     faction: "architekt",
-
     buildings: [
         "default"
     ],
-
     npcs: ["npcDefaultNpc"],
     modifiers: ["cold"],
-
-    quests: [
-        "testquest"
-    ],
-
     districts: [
         "districtDefault"
     ],
 
-    locations: [
-        "locationMainforest"
-    ]
 };
 ```
 
@@ -414,9 +404,7 @@ const defaultCity = {
 | buildings | Array | Building references |
 | npcs | Array | NPC references |
 | modifiers | Array | Active modifiers |
-| quests | Array | Available quests |
 | districts | Array | District references |
-| locations | Array | Location references |
 
 ## 1.1.1.4 Relationships
 

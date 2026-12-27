@@ -101,6 +101,8 @@
         background: var(--surface-darker);
         overflow-y: auto;
 
+        padding: 5px;
+
         /* debug */
         /* border: 2px solid fuchsia; */
         
@@ -310,8 +312,8 @@
         }
 
 
-    .lineSepparation{
-        border: 1px solid var(--accent-gold);
-        width: 80%;
+    .regionLineSepparation{
+        border: 1px solid rgba(255, 215, 0, 0.09);
+        width: 100%;
     }
 

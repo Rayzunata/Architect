@@ -79,22 +79,6 @@ function renderRegionSelect() {
 //################# Anzeige der Regionendetails ####################
 function createDetailRow(label, value, className) {
 
-    // const container = document.createElement("div");
-    // container.className = className;
-
-    // const labelElement = document.createElement("p");
-    // labelElement.className = `${className}Label`;
-    // labelElement.textContent = label;
-
-    // const valueElement = document.createElement("p");
-    // valueElement.className = `${className}Text`;
-    // valueElement.textContent = value;
-
-    // container.appendChild(labelElement);
-    // container.appendChild(valueElement);
-
-    // return container;
-
     const container = document.createElement("div");
     container.className = className;
 
@@ -156,7 +140,7 @@ function createArrayDetail(label, array, className,registry) {
 function createSeparationLine() {
 
     const lineSepparation = document.createElement("hr");
-    lineSepparation.className = "lineSepparation";
+    lineSepparation.className = "regionLineSepparation";
 
     return lineSepparation;
 }

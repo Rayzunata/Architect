@@ -38,6 +38,7 @@
 
 [data-theme="default"] {
     /* Backgrounds */
+    --bg-gameContainer: #4A694D;
     --bg-main: #29251F;
     --bg-navigation: #40382D;
     --bg-panel: #574936;
@@ -51,48 +52,46 @@
 
     /* Entity Colors */
 
-    /* --entity-settlement: #2786B5;
-    --entity-location: #E0A52F;
-    --entity-npc: #C05283;
-    --entity-building: #C45C38;
-    --entity-district: #8A9B38;
-    --entity-modifier: #9564C5;
-    --entity-activity: #299B69;
-    --entity-biome: #268F86;
-    --entity-climate: #75B8E5;
-    --entity-civilization: #A17A48; */
+    --entity-settlement: #2878B8;
+    --entity-settlement-text: #17466F;
 
-    --entity-settlement: #2786B5;
-    --entity-settlement-text: #155477;
+    --entity-location: #E5AD27;
+    --entity-location-text: #79520B;
 
-    --entity-location: #E0A52F;
-    --entity-location-text: #805710;
+    --entity-npc: #CB568F;
+    --entity-npc-text: #812B57;
 
-    --entity-npc: #C05283;
-    --entity-npc-text: #812B52;
+    --entity-building: #D05A32;
+    --entity-building-text: #85351E;
 
-    --entity-building: #C45C38;
-    --entity-building-text: #873B23;
+    --entity-district: #899C32;
+    --entity-district-text: #53621B;
 
-    --entity-district: #8A9B38;
-    --entity-district-text: #56621F;
+    --entity-modifier: #9560CB;
+    --entity-modifier-text: #58318A;
 
-    --entity-modifier: #9564C5;
-    --entity-modifier-text: #60368D;
+    --entity-activity: #299B52;
+    --entity-activity-text: #155C30;
 
-    --entity-activity: #299B69;
-    --entity-activity-text: #176442;
+    --entity-biome: #168C91;
+    --entity-biome-text: #10585B;
 
-    --entity-biome: #268F86;
-    --entity-biome-text: #155C56;
+    --entity-climate: #70A9E8;
+    --entity-climate-text: #28588E;
 
-    --entity-climate: #75B8E5;
-    --entity-climate-text: #285F89;
-
-    --entity-civilization: #A17A48;
-    --entity-civilization-text: #654722;
+    --entity-civilization: #9B713B;
+    --entity-civilization-text: #60451F;
 
     --entity-description: #636363;
+
+    --entity-wealth: #C18B24;
+    --entity-wealth-text: #75500D;
+
+    --entity-type: #858B98;
+    --entity-type-text: #454B57;
+
+    --entity-faction: #A04454;
+    --entity-faction-text: #682633;
 
     /* Text */
     --text-primary: #E9DCC0;
@@ -284,76 +283,6 @@
 }
 
 
-[data-theme="anno"] {
-
-    /* Backgrounds */
-    --bg-main: #E4D9C1;
-    --bg-navigation: #263C50;
-    --bg-panel: #40566A;
-
-    /* Surfaces */
-    --surface-darker: #D1C2A3;
-    --surface-wood: #87684B;
-    --surface-sandstone: #C2A77B;
-    --surface-pergament: #E9DCC0;
-    --surface-ivory: #F5EFDF;
-
-    /* Entity Colors */
-    --entity-settlement: #648A96;
-    --entity-location: #B08D53;
-    --entity-npc: #925F70;
-
-    /* Text */
-    --text-primary: #F5EFDF;
-    --text-secondary: #E2D0A9;
-    --text-dark: #263C50;
-
-    /* Accents */
-    --accent-gold: #C2A66B;
-    --accent-copper: #A66F50;
-    --accent-olive: #92916B;
-    --accent-forest: #657A60;
-
-    /* Borders */
-    --border-dark: #8C795B;
-    --border-gold: #C2A66B;
-
-    /* States */
-    --success: #71865F;
-    --warning: #C49A50;
-    --danger: #A85F50;
-
-    /* Effects */
-    --shadow: 0 4px 12px rgba(38, 45, 49, 0.25);
-
-    /* Status */
-
-    /* Success */
-    --success-bg: #354A3C;
-    --success-border: #8DA77A;
-    --success-text: #D0DFC0;
-
-    /* Warning */
-    --warning-bg: #51432D;
-    --warning-border: #D7B66E;
-    --warning-text: #F0DDB0;
-
-    /* Danger */
-    --danger-bg: #50312E;
-    --danger-border: #C77F70;
-    --danger-text: #EBC0B5;
-
-    /* Active Button */
-    --active-bg: #526F7D;
-    --active-border: #A6BBC0;
-    --active-text: #F5EFDF;
-
-    /* Debug */
-    --debug-text: fuchsia;
-    --debug-text2: #01f701;
-}
-
-
 * {
      box-sizing: border-box;
 }
@@ -383,7 +312,7 @@ html, body {
         gap: 5px;
         padding: 5px;
 
-        background: var(--bg-main);
+        background-color: var(--bg-gameContainer);
 }
 
 .mainLeft {

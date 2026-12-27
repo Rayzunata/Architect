@@ -23,9 +23,6 @@ export const settlementsRegistry = {
             "districtDefault",
             
         ],
-        locations:[
-            "locationMainforest"
-        ]
     },),
     mainCity: createSettlement({
         id: "mainCity",
@@ -46,10 +43,6 @@ export const settlementsRegistry = {
         districts: [
             "districtTradedist"
         ],
-        locations:[
-            "locationMainforest"
-
-        ]
     },),
     testCity: createSettlement({
         id: "testCity",
@@ -70,9 +63,6 @@ export const settlementsRegistry = {
         districts: [
             "districtTradedist"
         ],
-        locations:[
-            "locationMainforest"
-        ]
     },),
 
     settlementTigris: createSettlement({
@@ -97,12 +87,6 @@ export const settlementsRegistry = {
          buildings:[
             "buildingForge",
             "buildingSawmill",
-        ],
-        locations: [
-                
-        ],
-        quests: [
-
         ],
     },),    
 }

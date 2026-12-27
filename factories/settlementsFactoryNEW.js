@@ -9,17 +9,11 @@ const defaultCity = {
     faction: "architekt",
     npcs: ["npcDefaultNpc"],
     modifiers: ["cold"],
-    quests: [
-        "testquest",
-    ],
     districts: [
         "districtDefault",
     ],
     buildings: [
         "buildingSmith"
-    ],
-    locations: [
-        "locationMainforest"
     ],
 };
 
@@ -32,8 +26,6 @@ export function createSettlement(data = {}) {
         buildings: data.buildings ?? defaultCity.buildings,
         npcs: data.npcs ?? defaultCity.npcs,
         modifiers: data.modifiers ?? defaultCity.modifiers,
-        quests: data.quests ?? defaultCity.quests,
-        districts: data.districts ?? defaultCity.districts,
-        locations: data.locations ?? defaultCity.locations
+        districts: data.districts ?? defaultCity.districts
     };
 }
