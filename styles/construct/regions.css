@@ -84,7 +84,6 @@
     grid-template-columns: 1fr 3fr;
     gap: 5px;
 
-    border: 2px solid var(--accent-gold);
     border-radius: 5px;
 
     /* debug */
@@ -92,10 +91,12 @@
 
 }
     .regionView{
-        margin: 5px;
+        margin-right: 5px;
         display: flex;
         flex-direction: column;
         border-radius: 5px;
+
+        border: 2px solid var(--accent-gold);
 
         background: var(--surface-darker);
         overflow-y: auto;
@@ -122,10 +123,12 @@
             
         }
     .regionEdit{
-        margin: 5px;
+        margin-left: 5px;
 
         background: var(--surface-darker);
         border-radius: 5px;
+
+        border: 2px solid var(--accent-gold);
 
         /* debug */
         /* border: 2px solid fuchsia; */
@@ -147,69 +150,89 @@
 
     }
     .regionDescription{
-        display: flex;
+        /* display: flex; */
         /* debug */
         /* border: 2px solid fuchsia; */
 
     }
         .regionDescriptionLabel{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
+            background-color: var(--entity-description);
+            color: var(--surface-ivory);
 
         }
-        .regionDescriptionText{
+        .regionDescriptionList{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
-            font-style: italic;
+            background-color: var(--bg-panel);
+            color: var(--surface-ivory);
         }
 
     .regionBiome{
-        display: flex;
+        /* display: flex; */
         /* debug */
         /* border: 2px solid fuchsia; */
 
     }
         .regionBiomeLabel{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
+            background-color: var(--entity-biome);
+            color: var(--surface-ivory);
         }
-        .regionBiomeText{
+        .regionBiomeList{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
-            font-style: italic;
+            background-color: var(--bg-panel);
+            color: var(--surface-ivory);
         }
 
     .regionClimate{
-        display: flex;
+        /* display: flex; */
         /* debug */
         /* border: 2px solid fuchsia; */
 
     }
         .regionClimateLabel{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
+            background-color: var(--entity-climate);
+            color: var(--surface-ivory);
 
         }
-        .regionClimateText{
+        .regionClimateList{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
-            font-style: italic;
+            background-color: var(--bg-panel);
+            color: var(--surface-ivory);
         }
     .regionCivilization{
-        display: flex;
+        /* display: flex; */
         /* debug */
         /* border: 2px solid fuchsia; */
 
     }
         .regionCivilizationLabel{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
+            background-color: var(--entity-civilization);
+            color: var(--surface-ivory);
 
         }
-        .regionCivilizationText{
+        .regionCivilizationList{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
-            font-style: italic;
+            background-color: var(--bg-panel);
+            color: var(--surface-ivory);
         }
 
 .regionSettlements{
@@ -217,12 +240,18 @@
 }
     .regionSettlementsLabel{
         margin: 0px;
+        margin-right: 5px;
         font-size: small;
+        background-color: var(--entity-settlement);
+        color: var(--surface-ivory);
 
     }
     .regionSettlementsList{
         margin: 0px;
+        margin-right: 5px;
         font-size: small;
+        background-color: var(--bg-panel);
+        color: var(--surface-ivory);
     }
     
 
@@ -231,11 +260,17 @@
 }
     .regionNpcsLabel{
         margin: 0px;
+        margin-right: 5px;
         font-size: small;
+        background-color: var(--entity-npc);
+        color: var(--surface-ivory);
     }
     .regionNpcsList{
         margin: 0px;
+        margin-right: 5px;
         font-size: small;
+        background-color: var(--bg-panel);
+        color: var(--surface-ivory);
     }
 
 .regionModifiers{
@@ -243,11 +278,17 @@
 }
     .regionModifiersLabel{
         margin: 0px;
+        margin-right: 5px;
         font-size: small;
+        background-color: var(--entity-modifier);
+        color: var(--surface-ivory);
     }
     .regionModifiersList{
         margin: 0px;
+        margin-right: 5px;
         font-size: small;
+        background-color: var(--bg-panel);
+        color: var(--surface-ivory);
     }
 
     .regionLocations{
@@ -255,11 +296,17 @@
     }
         .regionLocationsLabel{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
+            background-color: var(--entity-location);
+            color: var(--surface-ivory);
         }
         .regionLocationsList{
             margin: 0px;
+            margin-right: 5px;
             font-size: small;
+            background-color: var(--bg-panel);
+            color: var(--surface-ivory);
         }
 
 
@@ -268,20 +315,3 @@
         width: 80%;
     }
 
-    /* .lineSepparation {
-        border: none;
-        width: 80%;
-        height: 2px;
-        margin: 20px auto;
-
-        background: linear-gradient(
-            90deg,
-            transparent,
-            var(--accent-gold),
-            #fff1b0,
-            var(--accent-gold),
-            transparent
-        );
-
-        box-shadow: 0 0 6px rgba(212, 175, 55, 0.35);
-    } */

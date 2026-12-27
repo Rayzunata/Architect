@@ -50,7 +50,6 @@
     grid-template-columns: 1fr 3fr;
     gap: 5px;
 
-    border: 2px solid var(--accent-gold);
     border-radius: 5px;
 
     /* debug */
@@ -88,28 +87,13 @@
             
         }
 
-.locationDetailsContainer {
-    grid-column: 2;
-    min-height: 50px;
-    margin: 5px;
-
-    display: grid;
-    grid-template-columns: 1fr 3fr;
-    gap: 5px;
-
-    border: 2px solid var(--accent-gold);
-    border-radius: 5px;
-
-    /* debug */
-    /* border: 2px solid fuchsia; */
-}
 
     .locationView{
-        margin: 5px;
+        margin-right: 5px;
         display: flex;
         flex-direction: column;
         border-radius: 5px;
-
+        border: 2px solid var(--accent-gold);
         background: var(--surface-darker);
         overflow-y: auto;
 
@@ -135,11 +119,11 @@
             
         }
     .locationEdit{
-        margin: 5px;
+        margin-left: 5px;
 
         background: var(--surface-darker);
         border-radius: 5px;
-
+        border: 2px solid var(--accent-gold);
         /* debug */
         /* border: 2px solid fuchsia; */
 
@@ -283,6 +267,8 @@
     .locationNpcsLabel{
         margin: 0px;
         font-size: small;
+        background-color: var(--entity-npc);
+        color: var(--surface-ivory);
     }
     .locationNpcsList{
         margin: 0px;
@@ -294,6 +280,8 @@
     .locationModifiersLabel{
         margin: 0px;
         font-size: small;
+        background-color: var(--entity-modifier);
+        color: var(--surface-ivory);
     }
     .locationModifiersList{
         margin: 0px;

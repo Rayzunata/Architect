@@ -214,6 +214,14 @@ const navItems = [
     }
 ];
 
+function createSeparationLine() {
+
+    const lineSepparation = document.createElement("hr");
+    lineSepparation.className = "navLineSepparation";
+
+    return lineSepparation;
+}
+
 export function renderLeftNav() {
 
     const nav = document.getElementById("leftNavContainer");
@@ -237,7 +245,7 @@ export function renderLeftNav() {
             navHeaderContainer.appendChild(icon);
             navHeaderContainer.appendChild(heading);
             nav.appendChild(navHeaderContainer);
-            
+            nav.appendChild(createSeparationLine());
 
         }
 

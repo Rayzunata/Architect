@@ -79,6 +79,22 @@ function renderRegionSelect() {
 //################# Anzeige der Regionendetails ####################
 function createDetailRow(label, value, className) {
 
+    // const container = document.createElement("div");
+    // container.className = className;
+
+    // const labelElement = document.createElement("p");
+    // labelElement.className = `${className}Label`;
+    // labelElement.textContent = label;
+
+    // const valueElement = document.createElement("p");
+    // valueElement.className = `${className}Text`;
+    // valueElement.textContent = value;
+
+    // container.appendChild(labelElement);
+    // container.appendChild(valueElement);
+
+    // return container;
+
     const container = document.createElement("div");
     container.className = className;
 
@@ -86,12 +102,17 @@ function createDetailRow(label, value, className) {
     labelElement.className = `${className}Label`;
     labelElement.textContent = label;
 
-    const valueElement = document.createElement("p");
-    valueElement.className = `${className}Text`;
-    valueElement.textContent = value;
+    const listElement = document.createElement("ul");
+    listElement.className = `${className}List`;
+
+    const listItem = document.createElement("li");
+    listItem.textContent = value;
+
+    listElement.appendChild(listItem);
 
     container.appendChild(labelElement);
-    container.appendChild(valueElement);
+    container.appendChild(listElement);
+    container.appendChild(createSeparationLine());
 
     return container;
 }
@@ -146,7 +167,7 @@ function renderRegionDetails (region){
 
     const regionDetails = [
         {
-            label: "Descr.: ",
+            label: "Description: ",
             value: region.description,
             className: "regionDescription"
         },
@@ -156,12 +177,12 @@ function renderRegionDetails (region){
             className: "regionBiome"
         },
         {
-            label: "Klima: ",
+            label: "Climate: ",
             value: climateRegistry[region.climate].name,
             className: "regionClimate"
         },
         {
-            label: "Civ: ",
+            label: "Civilization: ",
             value: civilizationRegistry[region.civilization].name,
             className: "regionCivilization"
         }
