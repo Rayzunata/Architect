@@ -34,6 +34,9 @@
 /* ################################################ LEFT NAV #########################################################*/
 @import "/Architect/styles/leftNav.css";
 
+/* ################################################ FOOTER #########################################################*/
+@import "/Architect/styles/foot.css";
+
 /* ################################################ MAIN #########################################################*/
 
 [data-theme="default"] {
@@ -293,6 +296,7 @@ html, body {
     height: 100%;
     font-family: Arial, Helvetica, sans-serif;
     color: var(--text-secondary);
+
 }
 
 .gameContainer {
@@ -313,7 +317,10 @@ html, body {
         padding: 5px;
 
         background-color: var(--bg-gameContainer);
+        
 }
+
+
 
 .mainLeft {
     grid-area: left;
@@ -327,10 +334,10 @@ html, body {
         
 .mainMiddle {
     grid-area: middle;
-    background: var(--bg-navigation);
+    /* background: var(--bg-navigation); */
 
     border-radius: 10px;
-    border: 2px solid var(--accent-gold);
+    /* border: 2px solid var(--accent-gold); */
 }  
 
 .mainFooter {

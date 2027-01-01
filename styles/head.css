@@ -10,13 +10,17 @@
     gap: 5px;
 
     /* debug */
-    color: var(--debug-text);
+    /* color: var(--debug-text); */
 }
 .headDetailContainer {
     display: flex;
     flex-direction: row;
     gap: 5px;
     padding: 5px;
+
+    color: var(--text-secondary);
+    font-family: 'Tangerine', cursive;
+    font-size: 65px;
 }
 .headLabel {
     font-size: 1.2em;

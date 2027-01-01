@@ -1,0 +1,31 @@
+
+.mainFooter {
+    grid-area: footer;
+    background: var(--bg-navigation);
+
+    border-radius: 10px;
+     border: 2px solid var(--accent-gold);
+
+    display: flex;
+    gap: 5px;
+
+    /* debug */
+    color: var(--debug-text);
+}
+.footerDetailContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    padding: 5px;
+}
+.footerLabel {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.footerText {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: var(--debug-text2);
+}

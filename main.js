@@ -1,6 +1,7 @@
 
 import { renderHead } from "./render/renderHead.js";
 import { renderLeftNav } from "./render/renderLeftNav.js";
+import { renderFooter } from "./render/renderFooter.js";
 
 function initGame(){
 
@@ -10,7 +11,7 @@ function initGame(){
     
     renderLeftNav();
 
-    //renderFoot ??
+    renderFooter();
 
 }
 

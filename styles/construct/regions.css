@@ -24,6 +24,9 @@
     border: 2px solid var(--accent-gold);
     border-radius: 5px;
 
+    font-family: 'Tangerine', cursive;
+    font-size: 45px;
+
     /* debug */
     /* border: 2px solid fuchsia; */
 }

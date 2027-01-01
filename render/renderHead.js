@@ -25,43 +25,27 @@ export function renderHead(){
     const mainHead = document.getElementById("mainHead");
     mainHead.replaceChildren();
 
-    for (const detail of headDetails) {
-        const container = document.createElement("div");
-        container.className = "headDetailContainer";
+    const container = document.createElement("div");
+    container.className = "headDetailContainer";
+    container.innerText = "Architect";
+    mainHead.appendChild(container);
+
+
+    // for (const detail of headDetails) {
+    //     const container = document.createElement("div");
+    //     container.className = "headDetailContainer";
         
-        const labelElement = document.createElement("div");
-        labelElement.innerText = `${detail.label}:`;
-        labelElement.className = "headLabel";
+    //     const labelElement = document.createElement("div");
+    //     labelElement.innerText = `${detail.label}:`;
+    //     labelElement.className = "headLabel";
 
-        const textElement = document.createElement("span");
-        textElement.innerText = detail.value;
-        textElement.className = "headText";
+    //     const textElement = document.createElement("span");
+    //     textElement.innerText = detail.value;
+    //     textElement.className = "headText";
 
-        container.appendChild(labelElement);
-        container.appendChild(textElement);
-        mainHead.appendChild(container);
-    }
-
-
-    // const currentWorld = game.world.current;
-    // const world = document.createElement("div");
-    // world.innerText = "Current World : " + currentWorld;
-
-    // const currentRegion = game.region.current;
-    // const region = document.createElement("div");
-    // region.innerText = "Current Region : " + currentRegion;
-
-    // const currentSettlement = game.settlement.current;
-    // const settlement= document.createElement("div");
-    // settlement.innerText = "Current Settlement : " + currentSettlement;
-
-    // const currentDistrict = game.district.current;
-    // const district= document.createElement("div");
-    // district.innerText = "Current District : " + currentDistrict;
-
-    // mainHead.appendChild(world);
-    // mainHead.appendChild(region);
-    // mainHead.appendChild(settlement);
-    // mainHead.appendChild(district);
+    //     container.appendChild(labelElement);
+    //     container.appendChild(textElement);
+    //     mainHead.appendChild(container);
+    // }
 
 }
